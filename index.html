@@ -1,0 +1,4161 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>Phản Xạ 5 Giây </title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #0ea5e9;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+  
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 18px 20px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-top {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  
+
+  .header-title p { font-size: 0.85rem; opacity: 0.9; }
+  
+  .voice-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  select, button {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  #voiceSelect {
+    background: rgba(255,255,255,0.95);
+    color: var(--text);
+    max-width: 240px;
+    font-weight: 500;
+  }
+  #speedSelect {
+    background: rgba(255,255,255,0.95);
+    color: var(--text);
+    font-weight: 500;
+  }
+  .btn-guide {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .btn-guide:hover { background: #d97706; }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    max-width: 960px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab-btn {
+    background: white;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    flex: 1 1 160px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  }
+
+  /* Main Container */
+  main { max-width: 960px; margin: 18px auto; padding: 0 16px; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Forms */
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--border);
+  }
+  .card h2 { font-size: 1.15rem; margin-bottom: 14px; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+  
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+  .form-group input, .form-group select {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #f8fafc;
+  }
+  .form-group input:focus { outline: 2px solid var(--primary); background: #fff; }
+
+  .btn-primary { background: var(--primary); color: white; font-weight: 600; padding: 10px 18px; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-success { background: var(--success); color: white; font-weight: 600; padding: 10px 18px; }
+  .btn-success:hover { background: #059669; }
+  .btn-outline { background: white; color: var(--primary); border: 1px solid var(--primary); font-weight: 600; }
+  .btn-outline:hover { background: #eff6ff; }
+  .btn-speak { background: #e0f2fe; color: #0369a1; font-weight: 600; padding: 6px 12px; font-size: 0.85rem; }
+  .btn-speak:hover { background: #bae6fd; }
+
+  /* Script Output */
+  .script-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+  }
+  .script-line {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .script-line:last-child { border-bottom: none; }
+  .en-text { font-weight: 600; color: var(--text); font-size: 1.02rem; }
+  .vi-text { font-size: 0.88rem; color: var(--muted); }
+
+  /* Flashcard / 3s Reflex Mode */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+  .reflex-card {
+    text-align: center;
+    padding: 28px 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: #dbeafe;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+  }
+  .badge-native { background: #fef3c7; color: #b45309; }
+  .timer-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 14px auto;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+    transition: background 0.3s;
+  }
+  .timer-circle.urgent { background: var(--danger); animation: pulse 0.6s infinite; }
+  .timer-circle.expired { background: var(--danger); font-size: 1.05rem; font-weight: 800; line-height: 1.15; animation: none; }
+  @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  
+  .question-display { font-size: 1.35rem; font-weight: 700; margin: 10px 0 4px; color: var(--text); }
+  .question-vi { font-size: 0.95rem; color: var(--muted); margin-bottom: 16px; }
+  .answer-reveal {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 14px;
+    border-radius: 10px;
+    margin: 14px auto;
+    max-width: 600px;
+    display: none;
+  }
+  .answer-reveal.show { display: block; }
+
+  /* Extended Native Q&A List */
+  .qa-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .qa-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .qa-answer { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+  /* Listening Quiz */
+  .quiz-options { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+  .quiz-opt {
+    text-align: left;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+  .quiz-opt.correct { background: #d1fae5; border-color: var(--success); color: #065f46; font-weight: 700; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+
+  /* Modal Guide */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: white; border-radius: 16px; max-width: 1200px; width: 100%;
+    max-height: 85vh; overflow-y: auto; padding: 24px; position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px; background: #f1f5f9;
+    color: var(--text); font-weight: 700; border-radius: 50%; width: 34px; height: 34px; padding: 0;
+  }
+  .guide-step { margin-bottom: 14px; padding-left: 12px; border-left: 3px solid var(--primary); }
+  .guide-step h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+  .guide-step p { font-size: 0.92rem; color: var(--text); }
+
+
+  /* Mic & User + Machine Q&A */
+  .btn-mic {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    font-weight: 700;
+    padding: 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-mic:hover { background: #fee2e2; }
+  .btn-mic.recording {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+    animation: pulse 0.9s infinite;
+  }
+  .mic-status {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 8px;
+    min-height: 20px;
+  }
+  .transcript-box {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    text-align: left;
+  }
+  .transcript-text {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 1rem;
+  }
+  .eval-badge {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .eval-good { background: #d1fae5; color: #065f46; }
+  .eval-mid { background: #fef3c7; color: #92400e; }
+  .eval-low { background: #fee2e2; color: #991b1b; }
+  .mode-switch {
+    display: inline-flex;
+    background: #e2e8f0;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+  .mode-btn {
+    background: transparent;
+    color: var(--text);
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+  }
+  .mode-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(37,99,235,0.25);
+  }
+  .user-ask-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    text-align: left;
+  }
+  .machine-reply-box {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+
+
+  /* Score box & feedback banner */
+  .score-box {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+  }
+  .verdict-banner {
+    display: none;
+    margin: 10px auto 0;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-weight: 900;
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+  .verdict-banner.correct {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    border: 2px solid #22c55e;
+  }
+  .verdict-banner.incorrect {
+    display: inline-block;
+    background: #fee2e2;
+    color: #dc2626;
+    border: 2px solid #ef4444;
+  }
+  .btn-bgm {
+    background: #ede9fe;
+    color: #5b21b6;
+    border: 1px solid #c4b5fd;
+    font-weight: 700;
+  }
+  .btn-bgm.playing {
+    background: #7c3aed;
+    color: #fff;
+    border-color: #7c3aed;
+  }
+  #fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+  }
+  #fireworksCanvas.active { display: block; }
+  .win-toast {
+    position: fixed;
+    top: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #16a34a, #059669);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.25rem;
+    padding: 14px 26px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(5, 150, 105, 0.45);
+    z-index: 10000;
+    display: none;
+    text-align: center;
+  }
+  .win-toast.show { display: block; animation: pulse 0.9s infinite; }
+
+  @media (max-width: 600px) {
+    .header-title h1 { font-size: 1.15rem; }
+    .question-display { font-size: 1.15rem; }
+  }
+html {
+  font-size: 16px;
+}body,body * {
+  font-size: 1.4rem !important;
+  line-height: 1.45;
+}
+html {
+  font-size: 16px;
+}body,body * {
+  font-size: 1.31rem !important;
+  line-height: 1.45;
+}
+header .header-title h1 {
+  font-size: 2.1rem !important;
+  line-height: 1.25;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-title">
+      <h1>🗣️ PHẢN XẠ 5 GIÂY</h1>
+      <p>Bản thân • Gia đình • Sở thích</p>
+    </div>
+    <div class="voice-controls">
+      <select id="voiceSelect" title="Chọn giọng đọc tiếng Anh các nước">
+        <option value="">Đang tải giọng đọc...</option>
+      </select>
+      <select id="speedSelect" title="Tốc độ đọc">
+        <option value="0.75">0.75x (Chậm)</option>
+        <option value="0.95" selected>1.0x (Chuẩn)</option>
+        <option value="1.15">1.15x (Nhanh)</option>
+      </select>
+      <button id="bgmBtn" class="btn-bgm" onclick="toggleChopinBgm()" title="Bật/tắt nhạc nền Chopin">🎵 Nhạc nền</button>
+      <button class="btn-guide" onclick="toggleGuide(true)">📘 HƯỚNG DẪN</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('scriptTab', this)">1. CÁ NHÂN</button>
+  <button class="tab-btn" onclick="switchTab('reflexTab', this)">2. MAY HỎI + BẠN TRẢ LỜI ⚡</button>
+  <button class="tab-btn" onclick="switchTab('nativeTab', this)">3. CÂU HỎI MỞ RỘNG 🌎</button>
+  <button class="tab-btn" onclick="switchTab('quizTab', this)">4. TRẮC NGHIỆM NGHE 🎧</button>
+  <button class="tab-btn" onclick="switchTab('dialogueTab', this)">5. BẠN HỎI + MÁY TRẢ LỜI 🎤</button>
+  <button class="tab-btn" onclick="switchTab('translateTab', this)">6. DỊCH VIỆT → ANH    </button>
+  <button class="tab-btn" onclick="switchTab('enToViTab', this)">7. DỊCH ANH → VIỆT </button>
+</nav>
+
+<main>
+
+<div id="globalScoreHud" class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; margin-bottom:14px; background:#eff6ff; border:2px solid #60a5fa;">
+  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+    <div class="score-box" style="background:#ffffff; font-size:1.1rem;">🏆 Ô tính điểm: <span id="hudPoints">0</span> điểm</div>
+    <div style="font-weight:700; color:var(--primary-dark);">Câu đúng: <span id="hudScore">0</span> / <span id="hudTotal">0</span></div>
+    <div id="hudVerdict" style="font-weight:900; font-size:1.05rem;"></div>
+  </div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <button class="btn-outline" style="padding:6px 12px; font-size:0.85rem;" onclick="resetQuizPoints()">↺ Reset điểm</button>
+    <button class="btn-speak" style="padding:6px 12px; font-size:0.85rem;" onclick="triggerWinCelebration100()"></button>
+  </div>
+</div>
+
+  <!-- TAB 1: KỊCH BẢN CÁ NHÂN -->
+  <section id="scriptTab" class="tab-content active">
+    <div class="card">
+      <h2>📝 Nhập thông tin của bạn (Tự động lưu trên máy)</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Tên của bạn (Tiếng Anh/Không dấu)</label>
+          <input type="text" id="inName" value="Minh" placeholder="VD: Minh, Lan, Hung">
+        </div>
+        <div class="form-group">
+          <label>Tuổi của bạn</label>
+          <input type="number" id="inAge" value="32" placeholder="VD: 32">
+        </div>
+        <div class="form-group">
+          <label>Nghề nghiệp (Tiếng Anh)</label>
+          <input type="text" id="inJob" value="an engineer" placeholder="VD: a teacher, an office worker">
+        </div>
+        <div class="form-group">
+          <label>Nơi làm việc / Thành phố</label>
+          <input type="text" id="inWork" value="a tech company in Ho Chi Minh City" placeholder="VD: a school in Hanoi">
+        </div>
+        <div class="form-group">
+          <label>Tình trạng hôn nhân</label>
+          <select id="inMarital">
+            <option value="married" selected>Đã kết hôn (Married)</option>
+            <option value="single">Độc thân (Single)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nghề của vợ/chồng (nếu đã kết hôn)</label>
+          <input type="text" id="inSpouseJob" value="a teacher" placeholder="VD: a nurse, a businessman">
+        </div>
+        <div class="form-group">
+          <label>Con cái (VD: two children: one son and one daughter)</label>
+          <input type="text" id="inKids" value="two children: one son and one daughter" placeholder="VD: one son / no children yet">
+        </div>
+        <div class="form-group">
+          <label>Anh chị em (VD: one older brother and one younger sister)</label>
+          <input type="text" id="inSiblings" value="one older brother and one younger sister" placeholder="VD: an only child (con một)">
+        </div>
+        <div class="form-group">
+          <label>Sở thích (V-ing: reading books, traveling...)</label>
+          <input type="text" id="inHobbies" value="playing football and listening to music" placeholder="VD: cooking and watching movies">
+        </div>
+        <div class="form-group">
+          <label>Thì giờ rảnh thường làm gì (V nguyên mẫu)</label>
+          <input type="text" id="inFreeTime" value="play with my kids and drink coffee with friends" placeholder="VD: read books and relax at home">
+        </div>
+        <div class="form-group">
+          <label>Món ăn thích nhất</label>
+          <input type="text" id="inFavFood" value="Pho" placeholder="VD: Pho, Bun Cha, seafood">
+        </div>
+        <div class="form-group">
+          <label>Môn thể thao / Màu sắc thích nhất</label>
+          <input type="text" id="inFavOther" value="football and blue" placeholder="VD: swimming and green">
+        </div>
+      </div>
+      <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
+        <button class="btn-primary" onclick="generateScript()">✨ Cập Nhật Bài Giới Thiệu</button>
+        <button class="btn-success" onclick="speakFullScript()">🔊 Nghe Đọc Toàn Bộ Bài</button>
+        <button class="btn-outline" onclick="stopSpeech()">⏹ Dừng Đọc</button>
+      </div>
+
+      <div id="scriptOutput" class="script-box"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PHẢN XẠ 5 GIÂY -->
+  <section id="reflexTab" class="tab-content">
+    <div class="card">
+      <h2>⚡ Luyện Phản Xạ Hỏi - Đáp (Đếm ngược 5 giây)</h2>
+      <div class="filter-bar">
+        <label style="font-weight:600; font-size:0.9rem;">Chủ đề:</label>
+        <select id="reflexTopic" onchange="loadReflexCard()">
+          <option value="all">Tất cả chủ đề</option>
+          <option value="basic">Tên, Tuổi & Nghề nghiệp</option>
+          <option value="family">Vợ/Chồng, Con cái & Anh chị em</option>
+          <option value="hobby">Sở thích, Thì giờ rảnh & Thích nhất</option>
+          <option value="travel">Du lịch & Khách sạn ✈️</option>
+          <option value="dining">Nhà hàng & Đặt món 🍽️</option>
+          <option value="shopping">Mua sắm & Mặc cả 🛍️</option>
+          <option value="work">Công việc & Họp hành 💼</option>
+          <option value="health">Sức khỏe & Hiệu thuốc 🏥</option>
+<option value="economy">Kinh tế 📈</option>
+<option value="technology">Công nghệ 💻</option>
+<option value="health_life">Sức khỏe & Lối sống 🏃</option>
+<option value="culture">Văn hóa 🏮</option>
+<option value="war">Chiến sự 🕊️</option>
+<option value="disaster">Thiên tai 🌪️</option>
+<option value="climate">Khí hậu 🌍</option>
+<option value="football">Bóng đá ⚽</option>
+<option value="music">Âm nhạc 🎵</option>
+<option value="fashion">Thời trang 👗</option>
+<option value="school">Học đường 🎓</option>
+<option value="global_health">Y tế toàn cầu 🌐</option>
+<option value="strategy">Cạnh tranh chiến lược ♟️</option>
+<option value="traffic">Giao thông 🚦</option>
+<option value="social_media">Mạng xã hội 📱</option>
+<option value="ev">Xe điện 🔋</option>
+<option value="religion">Tôn giáo 🛕</option>
+<option value="ai">Trí tuệ nhân tạo 🤖</option>
+<option value="games">Games 🎮</option>
+<option value="economy">Kinh tế 📈</option>
+<option value="technology">Công nghệ 💻</option>
+<option value="health_life">Sức khỏe & Lối sống 🏃</option>
+<option value="culture">Văn hóa 🏮</option>
+<option value="war">Chiến sự 🕊️</option>
+<option value="disaster">Thiên tai 🌪️</option>
+<option value="climate">Khí hậu 🌍</option>
+<option value="football">Bóng đá ⚽</option>
+<option value="music">Âm nhạc 🎵</option>
+<option value="fashion">Thời trang 👗</option>
+<option value="school">Học đường 🎓</option>
+<option value="global_health">Y tế toàn cầu 🌐</option>
+<option value="strategy">Cạnh tranh chiến lược ♟️</option>
+<option value="traffic">Giao thông 🚦</option>
+<option value="social_media">Mạng xã hội 📱</option>
+<option value="ev">Xe điện 🔋</option>
+<option value="religion">Tôn giáo 🛕</option>
+<option value="ai">Trí tuệ nhân tạo 🤖</option>
+<option value="games">Games 🎮</option>
+
+        </select>
+        <label style="font-size:0.9rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="autoTimerCheck" checked> Tự động đếm ngược 5s
+        </label>
+      </div>
+
+      <div class="reflex-card">
+        <span id="reflexBadge" class="badge">Chủ đề</span>
+        <div id="timerCircle" class="timer-circle">7</div>
+        <div id="reflexQuestionEn" class="question-display">What's your name?</div>
+        <div id="reflexQuestionVi" class="question-vi" lang="vi" translate="no">Bạn tên là gì?</div>
+
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <button class="btn-speak" onclick="speakCurrentReflexQuestion()">🔊 Nghe lại câu hỏi</button>
+          <button id="reflexMicBtn" class="btn-mic" onclick="toggleMicForReflex()">🎤 Nói câu trả lời</button>
+          <button class="btn-primary" onclick="revealReflexAnswer()">👁 Hiện câu trả lời mẫu</button>
+          <button class="btn-success" onclick="nextReflexCard()">Câu tiếp theo ➡</button>
+        </div>
+        <div id="reflexMicStatus" class="mic-status"></div>
+        <div id="reflexTranscriptBox" class="transcript-box" style="display:none;">
+          <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">BẠN VỪA NÓI:</div>
+          <div id="reflexTranscriptText" class="transcript-text"></div>
+          <div id="reflexEvalBadge"></div>
+        </div>
+
+        <div id="reflexAnswerBox" class="answer-reveal">
+          <div style="font-size:0.8rem; color:#047857; font-weight:700; margin-bottom:4px;">GỢI Ý TRẢ LỜI CỦA BẠN:</div>
+          <div id="reflexAnswerEn" class="en-text" style="font-size:1.15rem; color:#065f46;"></div>
+          <div id="reflexAnswerVi" class="vi-text" lang="vi" translate="no" style="margin-top:4px;"></div>
+          <button class="btn-speak" style="margin-top:8px;" onclick="speakCurrentReflexAnswer()">🔊 Nghe câu trả lời</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CÂU HỎI MỞ RỘNG CHUẨN BẢN XỨ -->
+  <section id="nativeTab" class="tab-content">
+    <div class="card">
+      <h2>🌎 Bộ Câu Hỏi Mở Rộng Khi Giao Tiếp Với Người Bản Xứ</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">
+        Người bản xứ thường dùng những cách hỏi tự nhiên dưới đây thay vì câu hỏi sách giáo khoa. Bấm loa để nghe ngữ điệu thực tế!
+      </p>
+      <div class="filter-bar">
+        <select id="nativeFilter" onchange="renderNativeList()">
+          <option value="all">Tất cả chủ đề mở rộng</option>
+          <option value="basic">Tên, Tuổi & Công việc</option>
+          <option value="family">Gia đình, Con cái & Anh chị em</option>
+          <option value="hobby">Sở thích, Thời gian rảnh & Yêu thích</option>
+          <option value="travel">Du lịch & Khách sạn ✈️</option>
+          <option value="dining">Nhà hàng & Đặt món 🍽️</option>
+          <option value="shopping">Mua sắm & Mặc cả 🛍️</option>
+          <option value="work">Công việc & Họp hành 💼</option>
+          <option value="health">Sức khỏe & Hiệu thuốc 🏥</option>
+        </select>
+      </div>
+      <div id="nativeListContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TRẮC NGHIỆM NGHE THEO CHỦ ĐỀ -->
+  <section id="quizTab" class="tab-content">
+    <div class="card">
+      <h2>🎧 Bài Kiểm Tra Trắc Nghiệm Nghe - Chọn Đáp Án</h2>
+      <div class="filter-bar" style="justify-content: space-between;">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <label style="font-weight:600; font-size:0.9rem;">Chọn chủ đề kiểm tra:</label>
+          <select id="quizTopicSelect" onchange="startQuiz()">
+            <option value="all">Tổng hợp tất cả chủ đề</option>
+            <option value="basic">1. Tên, Tuổi & Nghề nghiệp</option>
+            <option value="family">2. Gia đình (Vợ/Chồng, Con, Anh chị em)</option>
+            <option value="hobby">3. Sở thích, Thì giờ rảnh & Thích nhất</option>
+            <option value="travel">4. Du lịch & Khách sạn ✈️</option>
+            <option value="dining">5. Nhà hàng & Đặt món 🍽️</option>
+            <option value="shopping">6. Mua sắm & Mặc cả 🛍️</option>
+            <option value="work">7. Công việc & Họp hành 💼</option>
+            <option value="health">8. Sức khỏe & Hiệu thuốc 🏥</option>
+<option value="economy">9. Kinh tế 📈</option>
+<option value="technology">10. Công nghệ 💻</option>
+<option value="health_life">11. Sức khỏe & Lối sống 🏃</option>
+<option value="culture">12. Văn hóa 🏮</option>
+<option value="war">13. Chiến sự 🕊️</option>
+<option value="disaster">14. Thiên tai 🌪️</option>
+<option value="climate">15. Khí hậu 🌍</option>
+<option value="football">16. Bóng đá ⚽</option>
+<option value="music">17. Âm nhạc 🎵</option>
+<option value="fashion">18. Thời trang 👗</option>
+<option value="school">19. Học đường 🎓</option>
+<option value="global_health">20. Y tế toàn cầu 🌐</option>
+<option value="strategy">21. Cạnh tranh chiến lược ♟️</option>
+<option value="traffic">22. Giao thông 🚦</option>
+<option value="social_media">23. Mạng xã hội 📱</option>
+<option value="ev">24. Xe điện 🔋</option>
+<option value="religion">25. Tôn giáo 🛕</option>
+<option value="ai">26. Trí tuệ nhân tạo 🤖</option>
+<option value="games">27. Games 🎮</option>
+
+          </select>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="score-box">🏆 Điểm: <span id="quizPoints">0</span></div>
+          <div style="font-weight:700; color:var(--primary-dark);">
+            Câu: <span id="quizScore">0</span> / <span id="quizTotal">0</span>
+          </div>
+          <button class="btn-outline" style="padding:6px 10px; font-size:0.82rem;" onclick="resetQuizPoints()">↺ Reset điểm</button>
+        </div>
+      </div>
+
+      <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:20px; text-align:center;">
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">
+          Bấm nút bên dưới để nghe câu hỏi tiếng Anh, sau đó chọn câu trả lời phù hợp nhất!
+        </p>
+        <button class="btn-primary" style="font-size:1.05rem; padding:12px 24px;" onclick="playQuizAudio()">
+          🔊 NGHE CÂU HỎI
+        </button>
+        <div style="margin-top:8px;">
+          <button class="btn-outline" style="font-size:0.8rem; padding:4px 10px;" onclick="toggleQuizTranscript()">
+            👁 Xem chữ câu hỏi (nếu nghe chưa rõ)
+          </button>
+        </div>
+        <div id="quizTranscript" style="display:none; margin-top:10px; font-weight:700; color:var(--primary-dark);"></div>
+
+        <div id="quizOptionsContainer" class="quiz-options"></div>
+        <div id="quizVerdictBanner" class="verdict-banner"></div>
+        <div id="quizFeedback" style="margin-top:10px; font-weight:600;"></div>
+        <button id="btnNextQuiz" class="btn-success" style="margin-top:14px; display:none;" onclick="nextQuizQuestion()">
+          Câu tiếp theo ➡
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: NGƯỜI HỎI + MÁY ĐÁP -->
+  <section id="dialogueTab" class="tab-content">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <h2 style="margin-bottom:0;">🎤 Luyện Hội Thoại: Người Hỏi + Máy Đáp</h2>
+        <div class="mode-switch">
+          <button id="modeUserAskBtn" class="mode-btn active" onclick="setDialogueMode('userAsk')">Người hỏi + Máy đáp</button>
+          <button id="modeMachineAskBtn" class="mode-btn" onclick="setDialogueMode('machineAsk')">Máy hỏi + Người đáp</button>
+        </div>
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">
+        Bấm <b>🎤 Bắt đầu nói</b> để đặt câu hỏi tiếng Anh (hoặc chọn câu gợi ý nhanh). Máy sẽ nhận diện giọng nói, hiển thị văn bản và <b>tự động trả lời bằng giọng đọc tiếng Anh</b> theo hồ sơ cá nhân của bạn.
+      </p>
+
+      <div class="filter-bar">
+        <label style="font-weight:600; font-size:0.9rem;">Gợi ý câu hỏi nhanh:</label>
+        <select id="dialoguePreset" onchange="applyDialoguePreset()">
+          <option value="">-- Chọn câu hỏi mẫu hoặc tự nói --</option>
+          <option value="What is your name and how old are you?">What is your name and how old are you?</option>
+          <option value="What do you do for a living?">What do you do for a living?</option>
+          <option value="Where do you work?">Where do you work?</option>
+          <option value="Are you married?">Are you married?</option>
+          <option value="Do you have any children?">Do you have any children?</option>
+          <option value="Do you have any brothers or sisters?">Do you have any brothers or sisters?</option>
+          <option value="What are your hobbies?">What are your hobbies?</option>
+          <option value="What do you do in your free time?">What do you do in your free time?</option>
+          <option value="What is your favorite food?">What is your favorite food?</option>
+          <option value="How do I get to the nearest train station?">How do I get to the nearest train station?</option>
+          <option value="Can I get the bill and a receipt please?">Can I get the bill and a receipt please?</option>
+          <option value="Do you have this in another color or size?">Do you have this in another color or size?</option>
+          <option value="Can we push the deadline to Friday?">Can we push the deadline to Friday?</option>
+          <option value="What should I take for a mild fever?">What should I take for a mild fever?</option>
+          <option value="How is the global economy doing this year?">How is the global economy doing this year?</option>
+<option value="How is artificial intelligence changing our jobs?">How is artificial intelligence changing our jobs?</option>
+<option value="What do you think about electric vehicles?">What do you think about electric vehicles?</option>
+<option value="How does climate change affect natural disasters?">How does climate change affect natural disasters?</option>
+<option value="What is your favorite football team or music genre?">What is your favorite football team or music genre?</option>
+<option value="How do you use social media in your daily life?">How do you use social media in your daily life?</option>
+
+        </select>
+        <label style="font-size:0.9rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="autoReplyCheck" checked> Máy tự đọc câu trả lời
+        </label>
+      </div>
+
+      <div class="user-ask-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="badge" style="margin-bottom:0;" id="dialogueRoleBadge">NGƯỜI DÙNG HỎI</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="dialogueMicBtn" class="btn-mic" onclick="toggleMicForDialogue()">🎤 Bắt đầu nói</button>
+            <button class="btn-outline" onclick="submitDialogueText()">➤ Gửi câu</button>
+            <button id="dialogueNextBtn" class="btn-speak" style="display:none;" onclick="nextMachineQuestion()">Câu hỏi máy tiếp ➡</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <input type="text" id="dialogueInput" placeholder="Nhập hoặc nói câu hỏi tiếng Anh tại đây..." style="width:100%; border:1px solid #93c5fd; border-radius:8px; padding:10px 12px; font-size:0.98rem; background:#fff;">
+        </div>
+        <div id="dialogueMicStatus" class="mic-status"></div>
+      </div>
+
+      <div id="machineReplyBox" class="machine-reply-box" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <span class="badge badge-native" style="margin-bottom:0;" id="replyBadge">MÁY TRẢ LỜI</span>
+          <button class="btn-speak" onclick="speakMachineReply()">🔊 Nghe lại</button>
+        </div>
+        <div id="machineReplyEn" class="en-text" style="font-size:1.12rem; color:#065f46;"></div>
+        <div id="machineReplyVi" class="vi-text" lang="vi" translate="no" style="margin-top:4px;"></div>
+        <div id="dialogueEvalBox" style="margin-top:8px;"></div>
+      </div>
+
+      <div id="dialogueHistory" class="script-box" style="margin-top:18px; display:none;">
+        <div style="font-size:0.85rem; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">LỊCH SỬ HỘI THOẠI PHIÊN NÀY</div>
+        <div id="dialogueHistoryList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: TỰ DỊCH SANG TIẾNG ANH (7 GIÂY) -->
+  <section id="translateTab" class="tab-content">
+    <div class="card">
+      <h2>🌐 Tự Dịch Sang Tiếng Anh (Máy Đọc Tiếng Việt Hỏi & Đáp • 7 Giây)</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">
+        Máy sẽ đọc <b>câu tiếng Việt (Hỏi và Đáp)</b>. Trong vòng <b>7 giây</b>, bạn hãy bật micro hoặc đọc to câu tiếng Anh tương ứng.
+      </p>
+
+      <div class="filter-bar">
+        <label style="font-weight:600; font-size:0.9rem;">Chủ đề:</label>
+        <select id="translateTopic" onchange="loadTranslateCard(false)">
+          <option value="all">Tất cả chủ đề</option>
+          <option value="basic">Bản thân</option>
+          <option value="family">Gia đình</option>
+          <option value="hobby">Sở thích</option>
+          <option value="travel">Du lịch</option>
+          <option value="dining">Nhà hàng</option>
+          <option value="shopping">Mua sắm</option>
+          <option value="work">Công việc</option>
+          <option value="health">Sức khỏe</option>
+        </select>
+        <label style="font-size:0.9rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="translateAutoTimer" checked> Tự động đếm ngược 7s & bật mic
+        </label>
+      </div>
+
+      <div class="reflex-card" style="text-align:left;">
+        <div style="text-align:center; margin-bottom:14px;">
+          <span id="trBadge" class="badge">Hỏi & Đáp Tách Rời</span>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:8px;">
+            <button class="btn-primary" onclick="startTranslateQuestionPhase()">▶ Bắt đầu Hỏi (7s)</button>
+            <button class="btn-success" onclick="startTranslateAnswerPhase()">▶ Bắt đầu Đáp (7s)</button>
+            <button class="btn-outline" onclick="revealTranslateEn()">👁 Hiện cả 2 câu Anh</button>
+            <button class="btn-speak" onclick="nextTranslateCard()">Câu tiếp theo ➡</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="badge" style="margin-bottom:0;">1. PHẦN CÂU HỎI</span>
+              <div id="trQTimerCircle" class="timer-circle" style="width:46px; height:46px; font-size:1.2rem; margin:0;">7</div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); font-weight:700; margin-top:10px;">TIẾNG VIỆT:</div>
+            <div id="trQuestionVi" class="question-display" style="font-size:1.15rem; margin:4px 0 10px;">Tên bạn là gì và bạn bao nhiêu tuổi?</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn-speak" onclick="speakTranslateQuestionVi()">🔊 Đọc câu hỏi VI</button>
+              <button id="trQMicBtn" class="btn-mic" onclick="toggleTranslateMic('q')">🎤 Đọc câu hỏi EN</button>
+            </div>
+            <div id="trQStatus" class="mic-status"></div>
+            <div id="trQBox" class="transcript-box" style="display:none; background:#fff;">
+              <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">BẠN ĐỌC CÂU HỎI:</div>
+              <div id="trQTranscript" class="transcript-text"></div>
+              <div id="trQEval"></div>
+            </div>
+            <div id="trQAnswerReveal" class="answer-reveal" style="display:none; margin-top:10px;">
+              <div style="font-size:0.75rem; color:#1d4ed8; font-weight:700;">CÂU HỎI TIẾNG ANH:</div>
+              <div id="trQuestionEn" class="en-text" style="color:#1d4ed8;"></div>
+              <button class="btn-speak" style="margin-top:6px;" onclick="speakTranslateQuestionEn()">🔊 Nghe hỏi EN</button>
+            </div>
+          </div>
+
+          <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="badge badge-native" style="margin-bottom:0;">2. PHẦN CÂU TRẢ LỜI</span>
+              <div id="trATimerCircle" class="timer-circle" style="width:46px; height:46px; font-size:1.2rem; margin:0; background:#059669;">7</div>
+            </div>
+            <div style="font-size:0.8rem; color:#047857; font-weight:700; margin-top:10px;">TIẾNG VIỆT:</div>
+            <div id="trAnswerVi" class="question-display" style="font-size:1.15rem; margin:4px 0 10px; color:#065f46;">Tên tôi là Minh, và tôi 32 tuổi.</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn-speak" onclick="speakTranslateAnswerVi()">🔊 Đọc câu đáp VI</button>
+              <button id="trAMicBtn" class="btn-mic" onclick="toggleTranslateMic('a')">🎤 Đọc câu đáp EN</button>
+            </div>
+            <div id="trAStatus" class="mic-status"></div>
+            <div id="trABox" class="transcript-box" style="display:none; background:#fff;">
+              <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">BẠN ĐỌC CÂU TRẢ LỜI:</div>
+              <div id="trATranscript" class="transcript-text"></div>
+              <div id="trAEval"></div>
+            </div>
+            <div id="trAAnswerReveal" class="answer-reveal" style="display:none; margin-top:10px;">
+              <div style="font-size:0.75rem; color:#047857; font-weight:700;">CÂU TRẢ LỜI TIẾNG ANH:</div>
+              <div id="trAnswerEn" class="en-text" style="color:#065f46;"></div>
+              <button class="btn-speak" style="margin-top:6px;" onclick="speakTranslateAnswerEn()">🔊 Nghe đáp EN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: TỰ DỊCH SANG TIẾNG VIỆT (MÁY ĐỌC TIẾNG ANH • 7S NGHĨ + 3S DỪNG CHẤM) -->
+  <section id="enToViTab" class="tab-content">
+    <div class="card">
+      <h2>🇻🇳 Tự Dịch Sang Tiếng Việt (Máy Đọc Tiếng Anh • 7s Nghĩ → Đọc → Dừng 3s Chấm)</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">
+        Đếm ngược <b>7 giây</b> để bạn suy nghĩ, sau đó máy đọc tiếng Anh và mở mic. Khi bạn dừng nói <b>3 giây</b>, hệ thống tự chấm điểm.
+      </p>
+
+      <div class="filter-bar">
+        <label style="font-weight:600; font-size:0.9rem;">Chủ đề:</label>
+        <select id="enViTopic" onchange="loadEnToViCard(false)">
+          <option value="all">Tất cả chủ đề</option>
+          <option value="basic">Bản thân</option>
+          <option value="family">Gia đình</option>
+          <option value="hobby">Sở thích</option>
+          <option value="travel">Du lịch</option>
+          <option value="dining">Nhà hàng</option>
+          <option value="shopping">Mua sắm</option>
+          <option value="work">Công việc</option>
+          <option value="health">Sức khỏe</option>
+<option value="economy">Kinh tế 📈</option>
+<option value="technology">Công nghệ 💻</option>
+<option value="health_life">Sức khỏe & Lối sống 🏃</option>
+<option value="culture">Văn hóa 🏮</option>
+<option value="war">Chiến sự 🕊️</option>
+<option value="disaster">Thiên tai 🌪️</option>
+<option value="climate">Khí hậu 🌍</option>
+<option value="football">Bóng đá ⚽</option>
+<option value="music">Âm nhạc 🎵</option>
+<option value="fashion">Thời trang 👗</option>
+<option value="school">Học đường 🎓</option>
+<option value="global_health">Y tế toàn cầu 🌐</option>
+<option value="strategy">Cạnh tranh chiến lược ♟️</option>
+<option value="traffic">Giao thông 🚦</option>
+<option value="social_media">Mạng xã hội 📱</option>
+<option value="ev">Xe điện 🔋</option>
+<option value="religion">Tôn giáo 🛕</option>
+<option value="ai">Trí tuệ nhân tạo 🤖</option>
+<option value="games">Games 🎮</option>
+
+        </select>
+        <label style="font-size:0.9rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="enViAutoTimer" checked> Tự động 7s nghĩ → Đọc EN → Dừng 3s chấm
+        </label>
+      </div>
+
+      <div class="reflex-card" style="text-align:left;">
+        <div style="text-align:center; margin-bottom:14px;">
+          <span id="evBadge" class="badge">Anh → Việt Tách Rời</span>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:8px;">
+            <button class="btn-primary" onclick="startEnToViQuestionPhase()">▶ Bắt đầu Hỏi (7s nghĩ)</button>
+            <button class="btn-success" onclick="startEnToViAnswerPhase()">▶ Bắt đầu Đáp (7s nghĩ)</button>
+            <button class="btn-outline" onclick="revealEnToVi()">👁 Hiện cả 2 câu Việt</button>
+            <button class="btn-speak" onclick="nextEnToViCard()">Câu tiếp theo ➡</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="badge" style="margin-bottom:0;">1. CÂU HỎI TIẾNG ANH</span>
+              <div id="evQTimerCircle" class="timer-circle" style="width:46px; height:46px; font-size:1.2rem; margin:0;">7</div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); font-weight:700; margin-top:10px;">TIẾNG ANH:</div>
+            <div id="evQuestionEn" class="question-display" style="font-size:1.15rem; margin:4px 0 10px;">What's your name and how old are you?</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn-speak" onclick="speakEnToViQuestionEn()">🔊 Đọc câu hỏi EN</button>
+              <button id="evQMicBtn" class="btn-mic" onclick="toggleEnToViMic('q')">🎤 Dịch câu hỏi VI</button>
+            </div>
+            <div id="evQStatus" class="mic-status"></div>
+            <div id="evQBox" class="transcript-box" style="display:none; background:#fff;">
+              <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">BẠN DỊCH CÂU HỎI:</div>
+              <div id="evQTranscript" class="transcript-text"></div>
+              <div id="evQEval"></div>
+            </div>
+            <div id="evQReveal" class="answer-reveal" style="display:none; margin-top:10px;">
+              <div style="font-size:0.75rem; color:#1d4ed8; font-weight:700;">DỊCH CHUẨN TIẾNG VIỆT:</div>
+              <div id="evQuestionVi" class="en-text" style="color:#1d4ed8;"></div>
+              <button class="btn-speak" style="margin-top:6px;" onclick="speakEnToViQuestionVi()">🔊 Nghe dịch VI</button>
+            </div>
+          </div>
+
+          <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="badge badge-native" style="margin-bottom:0;">2. CÂU TRẢ LỜI TIẾNG ANH</span>
+              <div id="evATimerCircle" class="timer-circle" style="width:46px; height:46px; font-size:1.2rem; margin:0; background:#059669;">7</div>
+            </div>
+            <div style="font-size:0.8rem; color:#047857; font-weight:700; margin-top:10px;">TIẾNG ANH:</div>
+            <div id="evAnswerEn" class="question-display" style="font-size:1.15rem; margin:4px 0 10px; color:#065f46;">My name is Minh, and I'm 32 years old.</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn-speak" onclick="speakEnToViAnswerEn()">🔊 Đọc câu đáp EN</button>
+              <button id="evAMicBtn" class="btn-mic" onclick="toggleEnToViMic('a')">🎤 Dịch câu đáp VI</button>
+            </div>
+            <div id="evAStatus" class="mic-status"></div>
+            <div id="evABox" class="transcript-box" style="display:none; background:#fff;">
+              <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">BẠN DỊCH CÂU TRẢ LỜI:</div>
+              <div id="evATranscript" class="transcript-text"></div>
+              <div id="evAEval"></div>
+            </div>
+            <div id="evAReveal" class="answer-reveal" style="display:none; margin-top:10px;">
+              <div style="font-size:0.75rem; color:#047857; font-weight:700;">DỊCH CHUẨN TIẾNG VIỆT:</div>
+              <div id="evAnswerVi" class="en-text" style="color:#065f46;"></div>
+              <button class="btn-speak" style="margin-top:6px;" onclick="speakEnToViAnswerVi()">🔊 Nghe dịch VI</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- MODAL HƯỚNG DẪN -->
+<div id="guideModal" class="modal-backdrop" onclick="if(event.target===this) toggleGuide(false)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="toggleGuide(false)">✕</button>
+    <h2 style="color:var(--primary-dark); margin-bottom:16px;">📘 Hướng Dẫn Học Giao Tiếp Cấp Tốc Hiệu Quả</h2>
+    
+    <div class="guide-step">
+      <h3>Bước 1: Cá nhân (Tab 1)</h3>
+      <p>Điền thông tin thật của bạn vào các ô trống và bấm <b>"Cập Nhật Bài Giới Thiệu"</b>. Thông tin sẽ tự động lưu lại trên trình duyệt của bạn. Bấm loa từng câu để nhại theo (Shadowing) 10 lần cho quen miệng.</p>
+    </div>
+
+    <div class="guide-step">
+      <h3>Bước 2: Luyện phản xạ 5 giây (Tab 2)</h3>
+      <p>Khi mở tab hoặc sang câu mới, máy sẽ <b>tự động đọc câu hỏi tiếng Anh</b> (nút <i>Nghe lại câu hỏi</i> chỉ dùng khi muốn nghe thêm). Ngay sau khi đọc xong, hệ thống mới đếm ngược <b>5 - 4 - 3 - 2 - 1</b> để bạn suy nghĩ và mở micro; khi bạn ngừng nói <b>3 giây</b>, máy sẽ tự chấm điểm.</p>
+    </div>
+
+    <div class="guide-step">
+      <h3>Bước 3: Làm quen câu hỏi thực tế của người bản xứ (Tab 3)</h3>
+      <p>Học các mẫu câu giao tiếp tự nhiên như <i>"What do you do for a living?"</i> (Bạn làm nghề gì kiếm sống?) hoặc <i>"What are you into?"</i> (Bạn thích gì?) để không bị bỡ ngỡ khi gặp người nước ngoài.</p>
+    </div>
+
+    <div class="guide-step">
+      <h3>Bước 4: Kiểm tra phản xạ nghe (Tab 4)</h3>
+      <p>Nghe câu hỏi mà không nhìn chữ, sau đó chọn đáp án đúng theo từng chủ đề. Bạn có thể đổi giọng đọc ở góc trên cùng màn hình sang <b>Anh - Mỹ (US), Anh - Anh (UK), Úc (AU), Canada (CA), Ấn Độ (IN)...</b> để luyện tai nghe đa quốc gia.</p>
+    </div>
+
+    <div class="guide-step">
+      <h3>Bước 5: Micro & Chế độ Người Hỏi + Máy Đáp (Tab 5)</h3>
+      <p>Bạn có thể dùng <b>🎤 Nói câu trả lời</b> ở Tab 2 để chấm độ khớp từ khóa với đáp án mẫu, hoặc sang Tab 5 để <b>Người hỏi + Máy đáp</b> (bạn nói câu hỏi tiếng Anh, máy tự trả lời theo hồ sơ của bạn) hoặc đảo chiều <b>Máy hỏi + Người đáp</b>. Yêu cầu cấp quyền Microphone trên trình duyệt (HTTPS hoặc localhost).</p>
+    </div>
+    <div class="guide-step">
+      <h3>Bước 6: Tự dịch Việt → Anh (Tab 6)</h3>
+      <p>Đếm ngược <b>5 giây</b> suy nghĩ trước khi máy đọc câu tiếng Việt (Hỏi hoặc Đáp) và mở micro. Khi bạn ngừng nói <b>3 giây</b>, hệ thống tự chấm điểm và hiện câu tiếng Anh đối chiếu.</p>
+    </div>
+
+    <div class="guide-step">
+      <h3>Bước 5: Tự dịch Anh → Việt (Tab 5)</h3>
+      <p>Tách riêng <b>Câu hỏi tiếng Anh</b> và <b>Câu trả lời tiếng Anh</b>. Sau 5 giây suy nghĩ, máy đọc tiếng Anh và mở mic nhận diện tiếng Việt (<code>vi-VN</code>); khi bạn dừng nói <b>3 giây</b>, hệ thống tự chấm điểm và hiện bản dịch chuẩn.</p>
+    </div>
+    <div style="background:#fef3c7; padding:12px; border-radius:8px; font-size:0.88rem; color:#92400e; margin-top:12px;">
+     
+<h3>*LƯU Ý :
+    *CÁC CÂU HỎI (CỦA BẠN) VÀ TRẢ LỜI (CỦA MÁY) ở mục BẠN HỎI + MÁY TRẢ LỜI*</h3>
+   `<h3>1.What is your name?`,
+     `Bạn tên là gì?`,
+    `My name is ${d.name}.`,
+     `Tên tôi là ${d.name}
+   `2.How old are you?`,
+     `Bạn bao nhiêu tuổi?`,
+    `I am ${d.age} years old.`,
+     `Tôi ${d.age} tuổi.`
+   `3.What do you do for a living?`,
+     `Bạn làm nghề gì?`,
+    `I work as a ${d.job} at ${d.company}.`,
+     `Tôi làm ${d.job} tại công ty ${d.company}.`
+   `4.Are you married or single?`,
+     `Bạn đã kết hôn hay còn độc thân?`,
+    `I am married. My spouse is ${d.spouse}.`,
+     `Tôi đã kết hôn. Bạn đời của tôi là ${d.spouse}.`
+   `5.Do you have any children?`,
+     `Bạn có con chưa?`,
+    `Yes, I have ${d.children}.`,
+     `Vâng, tôi có ${d.children}.`
+   `6.Do you have any siblings?`,
+     `Bạn có anh chị em nào không?`,
+    `Yes, I have ${d.siblings}.`,
+     `Vâng, tôi có ${d.siblings}.`
+   `7.What are your hobbies?`,
+     `Sở thích của bạn là gì?`,
+    `I am really into ${d.hobbies}.`,
+     `Tôi rất thích ${d.hobbies}.
+   `8.What do you usually do in your free time?`,
+     `Bạn thường làm gì vào thời gian rảnh?`,
+    `On weekends, I like to unwind by ${d.freeTime}.`,
+     `Vào cuối tuần, tôi thích thư giãn bằng cách ${d.freeTime}.`
+   `9.What is your favorite food?`,
+     `Món ăn yêu thích của bạn là gì?`,
+    `I love eating ${d.food}.`,
+     `Tôi rất thích ăn ${d.food}.`
+   `10.What is your favorite sport and color?`,
+     `Môn thể thao và màu sắc yêu thích của bạn là gì?`,
+    `My favorite sport is ${d.sport} and my favorite color is ${d.color}.`,
+     `Môn thể thao yêu thích của tôi là ${d.sport} và màu yêu thích là ${d.color}.`
+   `11.Do you enjoy traveling?`,
+     `Bạn có thích đi du lịch không?`,
+    `Yes, I love traveling to new places whenever I have time.`,
+     `Có, tôi rất thích đi du lịch đến những vùng đất mới mỗi khi có thời gian.`
+   `12.How can I get to the airport or train station?`,
+     `Làm thế nào để tôi đến sân bay hoặc ga tàu?`,
+    `You can take a taxi, catch a bus, or use the subway.`,
+     `Bạn có thể bắt taxi, đi xe buýt hoặc đi tàu điện ngầm.`
+   `13.  `Xin lỗi, ngân hàng gần nhất ở đâu ạ? Có xa đây không?`,
+    `Go straight ahead and turn left. It is not far, about 5 minutes on foot.`,
+     `Bạn cứ đi thẳng rồi rẽ trái. Không xa đâu, đi bộ khoảng 5 phút thôi.`
+   `14.I have a room reservation. What time is check-in and check-out?`,
+     `Tôi có đặt phòng trước. Mấy giờ thì nhận phòng và trả phòng ạ?`,
+    `Welcome to our hotel! Check-in is at 2:00 PM and check-out is at 12:00 PM.`,
+     `Chào mừng quý khách đến khách sạn! Giờ nhận phòng là 2 giờ chiều và trả phòng là 12 giờ trưa.`
+   `15.  `Cho tôi xem thực đơn được không? Tôi muốn đặt bàn 2 người và gọi đồ uống.`,
+    `Here is the menu. Would you like water, coffee, or tea? Also, let me know if you prefer non-spicy food.`,
+     `Thực đơn đây ạ. Quý khách muốn dùng nước lọc, cà phê hay trà? Cũng hãy báo cho tôi biết nếu bạn không ăn được cay nhé.`
+    `16.How much is this shirt? Can I try it on in a larger size?`,
+     `Chiếc áo sơ mi này bao nhiêu tiền? Tôi có thể mặc thử cỡ lớn hơn không?`,
+    `It is $25, and it is currently on sale with a 10% discount. The fitting room is right over there.`,
+     `Áo này giá 25 đô và đang được giảm giá 10%. Phòng thử đồ ở ngay đằng kia ạ.`
+   `17.Could I have the bill, please? Can I pay by credit card?`,
+     `Làm ơn cho tôi xin hóa đơn tính tiền. Tôi có thể thanh toán bằng thẻ tín dụng không?`,
+    `Sure, we accept both cash and card. Here is your receipt.`,
+     `Chắc chắn rồi, chúng tôi nhận cả tiền mặt và thẻ. Biên lai của quý khách đây ạ.`
+   `18.Can we reschedule today's meeting to sync up on the project report?`,
+     `Chúng ta có thể dời lịch họp hôm nay để trao đổi về báo cáo dự án không?`,
+    `Sure, I will check my schedule and send you an email before the deadline.`,
+     `Được chứ, tôi sẽ kiểm tra lại lịch trình và gửi email cho bạn trước hạn chót.`
+   `I am not feeling well. I have a fever, a sore throat, and a bad cough.`,
+     `Tôi thấy trong người không khỏe. Tôi bị sốt, đau họng và ho nhiều.`,
+    `19.You should see a doctor or go to the pharmacy for some medicine. Do you have any drug allergies?`,
+     `Bạn nên đi khám bác sĩ hoặc ra hiệu thuốc mua thuốc uống. Bạn có bị dị ứng thuốc nào không?`</h3>
+----------------------------------------------------------------------------------------------
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ================= DỮ LIỆU & TRẠNG THÁI =================
+let voices = [];
+let currentReflexIndex = 0;
+let reflexTimer = null;
+let countdownValue = 5;
+let reflexCardToken = 0;
+
+let currentQuizIndex = 0;
+let quizScore = 0;
+let quizTotal = 0;
+let quizPoints = 0;
+let milestone100Triggered = false;
+let currentQuizList = [];
+let quizAnswered = false;
+
+// Bộ câu hỏi mở rộng chuẩn bản xứ
+const nativeQA = [
+  {
+    topic: "basic",
+    qEn: "What do you do for a living?",
+    qVi: "Bạn làm nghề gì để kiếm sống? (Cách hỏi tự nhiên thay cho What is your job?)",
+    aEn: "I work as an engineer at a tech company. / I'm in sales.",
+    aVi: "Tôi làm kỹ sư ở một công ty công nghệ. / Tôi làm bên mảng kinh doanh."
+  },
+  {
+    topic: "basic",
+    qEn: "Where are you originally from, and where are you living now?",
+    qVi: "Quê gốc bạn ở đâu, và hiện tại bạn đang sống ở đâu?",
+    aEn: "I'm originally from Da Nang, but now I live and work in Ho Chi Minh City.",
+    aVi: "Quê gốc tôi ở Đà Nẵng, nhưng hiện tại tôi sống và làm việc ở TP.HCM."
+  },
+  {
+    topic: "basic",
+    qEn: "How long have you been doing that job?",
+    qVi: "Bạn làm công việc đó được bao lâu rồi?",
+    aEn: "I've been working there for about five years.",
+    aVi: "Tôi đã làm ở đó được khoảng 5 năm rồi."
+  },
+  {
+    topic: "family",
+    qEn: "Are you a family person? Tell me about your family.",
+    qVi: "Bạn có phải người hướng về gia đình không? Kể tôi nghe về gia đình bạn đi.",
+    aEn: "Yes, definitely! I'm married and we have two lovely kids—a boy and a girl.",
+    aVi: "Chắc chắn rồi! Tôi đã kết hôn và chúng tôi có hai cháu đáng yêu—một trai và một gái."
+  },
+  {
+    topic: "family",
+    qEn: "How old are your kids?",
+    qVi: "Các con của bạn bao nhiêu tuổi rồi?",
+    aEn: "My son is seven years old and my daughter is three.",
+    aVi: "Con trai tôi 7 tuổi và con gái tôi 3 tuổi."
+  },
+  {
+    topic: "family",
+    qEn: "Are you close to your brothers and sisters?",
+    qVi: "Bạn có thân thiết với anh chị em của mình không?",
+    aEn: "Yes, very close. We talk almost every week and get together on holidays.",
+    aVi: "Có, rất thân. Chúng tôi nói chuyện gần như mỗi tuần và tụ họp vào các dịp lễ."
+  },
+  {
+    topic: "hobby",
+    qEn: "What do you usually do to unwind after work?",
+    qVi: "Bạn thường làm gì để thư giãn sau giờ làm việc?",
+    aEn: "I usually listen to music, play with my kids, or go for a walk.",
+    aVi: "Tôi thường nghe nhạc, chơi với các con hoặc đi dạo."
+  },
+  {
+    topic: "hobby",
+    qEn: "What are you really into these days?",
+    qVi: "Dạo này bạn đang đam mê/thích thú với điều gì nhất?",
+    aEn: "These days, I'm really into jogging and learning English.",
+    aVi: "Dạo này tôi rất thích chạy bộ và học tiếng Anh."
+  },
+  {
+    topic: "travel",
+    qEn: "Excuse me, how do I get to the nearest subway station?",
+    qVi: "Xin lỗi, đi tới ga tàu điện ngầm gần nhất bằng cách nào?",
+    aEn: "Go straight for two blocks, then turn left. It takes about five minutes.",
+    aVi: "Đi thẳng hai dãy nhà rồi rẽ trái. Mất khoảng 5 phút."
+  },
+  {
+    topic: "travel",
+    qEn: "Do you have a reservation under my name?",
+    qVi: "Bạn có đặt phòng dưới tên tôi không?",
+    aEn: "Yes, I booked a double room for two nights with breakfast included.",
+    aVi: "Có, tôi đặt phòng đôi 2 đêm đã bao gồm ăn sáng."
+  },
+  {
+    topic: "dining",
+    qEn: "Could we have a table for two near the window?",
+    qVi: "Cho chúng tôi bàn 2 người gần cửa sổ được không?",
+    aEn: "Sure! Could I see the menu and order some iced tea first?",
+    aVi: "Tất nhiên! Cho tôi xem thực đơn và gọi trà đá trước nhé."
+  },
+  {
+    topic: "dining",
+    qEn: "Is this dish spicy, and can I get the bill please?",
+    qVi: "Món này có cay không, và cho tôi tính tiền nhé?",
+    aEn: "Just a little spicy. Could we pay by card or cash?",
+    aVi: "Chỉ hơi cay thôi. Chúng tôi có thể thanh toán thẻ hoặc tiền mặt?"
+  },
+  {
+    topic: "shopping",
+    qEn: "Do you have this shirt in a larger size, and is it on sale?",
+    qVi: "Bạn có áo này cỡ lớn hơn không, và có đang giảm giá không?",
+    aEn: "Let me check. Can I try it on in the fitting room?",
+    aVi: "Để tôi kiểm tra. Tôi có thể mặc thử trong phòng thay đồ không?"
+  },
+  {
+    topic: "work",
+    qEn: "Can we reschedule today's meeting to tomorrow morning?",
+    qVi: "Chúng ta có thể dời cuộc họp hôm nay sang sáng mai không?",
+    aEn: "Yes, 9:30 AM works for me. I'll send a calendar invite.",
+    aVi: "Được, 9:30 sáng tôi rảnh. Tôi sẽ gửi lời mời lịch."
+  },
+  {
+    topic: "health",
+    qEn: "I've had a headache and sore throat since yesterday.",
+    qVi: "Tôi bị đau đầu và đau họng từ hôm qua.",
+    aEn: "Do you have anything over the counter for fever and congestion?",
+    aVi: "Bạn có thuốc không kê đơn nào trị sốt và nghẹt mũi không?"
+  },
+  {
+    topic: "hobby",
+    qEn: "If you had a whole free weekend, how would you spend it?",
+    qVi: "Nếu có trọn vẹn một cuối tuần rảnh rỗi, bạn sẽ dùng nó thế nào?",
+    aEn: "I would take a short trip to the beach with my family and eat fresh seafood.",
+    aVi: "Tôi sẽ đi du lịch ngắn ngày ra biển cùng gia đình và ăn hải sản tươi."
+  }
+];
+
+// Bộ câu hỏi trắc nghiệm nghe
+const quizBank = [
+  {
+    topic: "basic",
+    qEn: "What do you do for a living?",
+    options: [
+      "I'm an accountant at a local bank.",
+      "I'm thirty-five years old.",
+      "My favorite food is Pho.",
+      "Yes, I have two sisters."
+    ],
+    correct: 0
+  },
+  {
+    topic: "basic",
+    qEn: "How old are you?",
+    options: [
+      "I work in Hanoi.",
+      "I'm twenty-eight years old.",
+      "I like playing badminton.",
+      "My name is Tuan."
+    ],
+    correct: 1
+  },
+  {
+    topic: "basic",
+    qEn: "Could you tell me your name please?",
+    options: [
+      "I'm married with two kids.",
+      "In my free time, I watch TV.",
+      "Sure, my name is Lan.",
+      "I'm a software developer."
+    ],
+    correct: 2
+  },
+  {
+    topic: "family",
+    qEn: "Do you have any brothers or sisters?",
+    options: [
+      "Yes, I have one older brother and one younger sister.",
+      "My favorite color is blue.",
+      "I work from Monday to Friday.",
+      "I'm forty years old."
+    ],
+    correct: 0
+  },
+  {
+    topic: "family",
+    qEn: "Are you married or single?",
+    options: [
+      "I love traveling and reading books.",
+      "I'm married, and my wife is a doctor.",
+      "My favorite sport is football.",
+      "Nice to meet you too."
+    ],
+    correct: 1
+  },
+  {
+    topic: "family",
+    qEn: "Do you have any children?",
+    options: [
+      "I live in Da Nang city.",
+      "I'm an only child.",
+      "Yes, I have one son and one daughter.",
+      "I usually drink coffee in the morning."
+    ],
+    correct: 2
+  },
+  {
+    topic: "hobby",
+    qEn: "What do you like doing in your free time?",
+    options: [
+      "I'm a high school teacher.",
+      "In my free time, I usually cook and listen to music.",
+      "My husband is an engineer.",
+      "I'm thirty years old."
+    ],
+    correct: 1
+  },
+  {
+    topic: "hobby",
+    qEn: "What is your favorite Vietnamese food?",
+    options: [
+      "I have two younger brothers.",
+      "I work at a hospital.",
+      "My favorite food is Bun Cha.",
+      "Yes, I'm single."
+    ],
+    correct: 2
+  },
+  {
+    topic: "travel",
+    qEn: "What time is check-out at this hotel?",
+    options: [
+      "Check-out is at noon, 12:00 PM.",
+      "I'd like two grilled chickens.",
+      "This jacket is 20% off.",
+      "My headache is gone."
+    ],
+    correct: 0
+  },
+  {
+    topic: "dining",
+    qEn: "Are you ready to order?",
+    options: [
+      "Where is the boarding gate?",
+      "Yes, I'll have the beef noodle soup and water.",
+      "Can I get a receipt for my company?",
+      "I need a bandage."
+    ],
+    correct: 1
+  },
+  {
+    topic: "shopping",
+    qEn: "How much is this backpack?",
+    options: [
+      "It's $45, and there's a 10% discount today.",
+      "The flight is delayed by an hour.",
+      "I work from home on Fridays.",
+      "Take two tablets after meals."
+    ],
+    correct: 0
+  },
+  {
+    topic: "work",
+    qEn: "Did you get my email about the project deadline?",
+    options: [
+      "Turn right at the traffic light.",
+      "Yes, I just read it and will update the report by 5 PM.",
+      "Medium rare, please.",
+      "Do you have size M?"
+    ],
+    correct: 1
+  },
+  {
+    topic: "health",
+    qEn: "How are you feeling today?",
+    options: [
+      "Much better, thanks—just a bit tired.",
+      "Table for four, please.",
+      "Cash or credit card?",
+      "Platform 3."
+    ],
+    correct: 0
+  },
+  {
+    topic: "hobby",
+    qEn: "What are your hobbies?",
+    options: [
+      "I enjoy swimming, reading books, and traveling.",
+      "My name is Hung.",
+      "I have three children.",
+      "I live with my parents."
+    ],
+    correct: 0
+  },
+  {
+    topic: "economy",
+    qEn: "Why are families budgeting more carefully this year?",
+    options: [
+      "Because inflation has raised daily living costs.",
+      "Because the football match starts at 8 PM.",
+      "Because the airport bus is free.",
+      "Because they bought a new guitar."
+    ],
+    correct: 0
+  },
+  {
+    topic: "technology",
+    qEn: "What is a major benefit of modern digital technology?",
+    options: [
+      "It makes remote work and global communication faster.",
+      "It causes heavy rain and typhoons.",
+      "It replaces all traditional festivals.",
+      "It makes rush-hour traffic worse."
+    ],
+    correct: 0
+  },
+  {
+    topic: "health_life",
+    qEn: "How can you maintain good physical health?",
+    options: [
+      "By skipping sleep and eating fast food.",
+      "By exercising regularly and eating balanced meals.",
+      "By staying in traffic jams every day.",
+      "By watching TV all night."
+    ],
+    correct: 1
+  },
+  {
+    topic: "culture",
+    qEn: "What do tourists often admire about Vietnamese culture?",
+    options: [
+      "Its colorful traditional festivals and warm hospitality.",
+      "Its severe earthquakes and droughts.",
+      "Its high stock market inflation.",
+      "Its charging stations for electric cars."
+    ],
+    correct: 0
+  },
+  {
+    topic: "war",
+    qEn: "What happens when regional military conflicts break out?",
+    options: [
+      "Global supply chains are disrupted and energy prices rise.",
+      "Everyone gets a discount on winter shirts.",
+      "Students finish their exams earlier.",
+      "Pop music concerts become free."
+    ],
+    correct: 0
+  },
+  {
+    topic: "disaster",
+    qEn: "How do early warning systems help during severe storms?",
+    options: [
+      "They help people evacuate safely before floods hit.",
+      "They teach students foreign languages.",
+      "They reduce the price of smartphones.",
+      "They organize international football leagues."
+    ],
+    correct: 0
+  },
+  {
+    topic: "climate",
+    qEn: "Why are many countries investing in renewable energy?",
+    options: [
+      "To reduce carbon emissions and fight climate change.",
+      "To make video games load faster.",
+      "To buy more designer clothes.",
+      "To book hotel rooms online."
+    ],
+    correct: 0
+  },
+  {
+    topic: "football",
+    qEn: "What happens in the stadium during a big football match?",
+    options: [
+      "Fans cheer loudly whenever their team scores a goal.",
+      "Doctors prescribe medicine for a sore throat.",
+      "Passengers wait for check-in at the hotel.",
+      "Office workers reschedule their deadlines."
+    ],
+    correct: 0
+  },
+  {
+    topic: "music",
+    qEn: "Why do you listen to acoustic music in the evening?",
+    options: [
+      "Because its gentle melody helps me unwind after work.",
+      "Because I need to pay my electricity bill.",
+      "Because the subway station is closed.",
+      "Because I have a food allergy."
+    ],
+    correct: 0
+  },
+  {
+    topic: "fashion",
+    qEn: "What kind of clothes do you prefer to wear daily?",
+    options: [
+      "Simple and comfortable outfits rather than expensive trends.",
+      "Heavy space suits for astronauts.",
+      "Only formal tuxedos at home.",
+      "Raincoats inside the office."
+    ],
+    correct: 0
+  },
+  {
+    topic: "school",
+    qEn: "Besides textbooks, what should students learn at school?",
+    options: [
+      "Practical skills, foreign languages, and critical thinking.",
+      "How to cause traffic congestion.",
+      "How to spread fake news online.",
+      "How to delay project deadlines."
+    ],
+    correct: 0
+  },
+  {
+    topic: "global_health",
+    qEn: "How does international cooperation improve global health?",
+    options: [
+      "Countries can share vaccines and control outbreaks faster.",
+      "It lowers the price of luxury handbags.",
+      "It increases carbon emissions in cities.",
+      "It cancels all university classes."
+    ],
+    correct: 0
+  },
+  {
+    topic: "strategy",
+    qEn: "What is strategic competition between major powers reshaping?",
+    options: [
+      "Global trade routes and technology alliances.",
+      "The menu at a local coffee shop.",
+      "The color of bedroom walls.",
+      "The rules of table tennis."
+    ],
+    correct: 0
+  },
+  {
+    topic: "traffic",
+    qEn: "How can public metro lines improve city traffic?",
+    options: [
+      "They reduce rush-hour congestion and commute times.",
+      "They make typhoons stronger.",
+      "They replace hospital doctors.",
+      "They increase fuel prices."
+    ],
+    correct: 0
+  },
+  {
+    topic: "social_media",
+    qEn: "What should users be careful about on social media?",
+    options: [
+      "Verifying information to avoid fake news.",
+      "Drinking enough water during a marathon.",
+      "Checking out of a hotel before noon.",
+      "Buying a ticket at the train station."
+    ],
+    correct: 0
+  },
+  {
+    topic: "ev",
+    qEn: "What is a key advantage of driving an electric vehicle?",
+    options: [
+      "Zero tailpipe emissions and lower fuel expenses.",
+      "It never needs charging or maintenance.",
+      "It can fly over traffic jams.",
+      "It runs on spicy food."
+    ],
+    correct: 0
+  },
+  {
+    topic: "religion",
+    qEn: "Why do many people visit pagodas or churches?",
+    options: [
+      "To pray for peace, health, and happiness.",
+      "To buy smartphones on sale.",
+      "To watch the World Cup final.",
+      "To submit a project report."
+    ],
+    correct: 0
+  },
+  {
+    topic: "ai",
+    qEn: "How can artificial intelligence boost office productivity?",
+    options: [
+      "By automating repetitive tasks and assisting with research.",
+      "By causing power outages across the city.",
+      "By replacing healthy sleep.",
+      "By making flights delayed."
+    ],
+    correct: 0
+  },
+  {
+    topic: "games",
+    qEn: "What is a healthy habit when playing video games?",
+    options: [
+      "Playing in moderation to relax and connect with friends.",
+      "Playing all night without sleeping before an exam.",
+      "Skipping meals every day.",
+      "Ignoring work deadlines."
+    ],
+    correct: 0
+  }
+
+];
+
+// ================= QUẢN LÝ GIỌNG ĐỌC ĐA QUỐC GIA =================
+const countryMap = {
+  "en-US": "🇺🇸 Anh - Mỹ (US)",
+  "en-GB": "🇬🇧 Anh - Anh (UK)",
+  "en-AU": "🇦🇺 Anh - Úc (AU)",
+  "en-CA": "🇨🇦 Anh - Canada (CA)",
+  "en-IN": "🇮🇳 Anh - Ấn Độ (IN)",
+  "en-IE": "🇮🇪 Anh - Ireland (IE)",
+  "en-NZ": "🇳🇿 Anh - New Zealand (NZ)",
+  "en-ZA": "🇿🇦 Anh - Nam Phi (ZA)",
+  "en-SG": "🇸🇬 Anh - Singapore (SG)"
+};
+
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const allVoices = window.speechSynthesis.getVoices();
+  voices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  const select = document.getElementById('voiceSelect');
+  if (voices.length === 0) {
+    select.innerHTML = '<option value="">Giọng tiếng Anh mặc định</option>';
+    return;
+  }
+  select.innerHTML = '';
+  voices.forEach((v, idx) => {
+    const langCode = v.lang.replace('_', '-');
+    const flagLabel = countryMap[langCode] || `🌐 ${langCode}`;
+    const opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = `${flagLabel} - ${v.name}`;
+    if (langCode === 'en-US' && !select.dataset.selected) {
+      opt.selected = true;
+      select.dataset.selected = "true";
+    }
+    select.appendChild(opt);
+  });
+}
+
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speakText(text, onEndCallback) {
+  if (!('speechSynthesis' in window)) {
+    alert("Trình duyệt của bạn không hỗ trợ đọc văn bản tự động.");
+    if (typeof onEndCallback === 'function') onEndCallback();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  const voiceIdx = document.getElementById('voiceSelect').value;
+  if (voiceIdx !== "" && voices[voiceIdx]) {
+    utter.voice = voices[voiceIdx];
+  } else {
+    utter.lang = 'en-US';
+  }
+  utter.rate = parseFloat(document.getElementById('speedSelect').value) || 0.95;
+
+  let finished = false;
+  let fallbackTimer = null;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(fallbackTimer);
+    if (typeof onEndCallback === 'function') onEndCallback();
+  };
+
+  utter.onend = finish;
+  utter.onerror = finish;
+
+  const estimatedMs = Math.max(1800, Math.min(12000, (text || '').length * 85 / utter.rate + 1200));
+  fallbackTimer = setTimeout(finish, estimatedMs);
+
+  window.speechSynthesis.speak(utter);
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+// ================= TAB 1: KỊCH BẢN CÁ NHÂN =================
+function getUserData() {
+  return {
+    name: document.getElementById('inName').value.trim() || "Minh",
+    age: document.getElementById('inAge').value.trim() || "30",
+    job: document.getElementById('inJob').value.trim() || "an office worker",
+    work: document.getElementById('inWork').value.trim() || "a company in Vietnam",
+    marital: document.getElementById('inMarital').value,
+    spouseJob: document.getElementById('inSpouseJob').value.trim() || "a teacher",
+    kids: document.getElementById('inKids').value.trim() || "two children",
+    siblings: document.getElementById('inSiblings').value.trim() || "one brother and one sister",
+    hobbies: document.getElementById('inHobbies').value.trim() || "reading books and listening to music",
+    freeTime: document.getElementById('inFreeTime').value.trim() || "relax and watch movies",
+    favFood: document.getElementById('inFavFood').value.trim() || "Pho",
+    favOther: document.getElementById('inFavOther').value.trim() || "football and blue"
+  };
+}
+
+function saveUserData() {
+  try {
+    localStorage.setItem('en_fast_profile', JSON.stringify(getUserData()));
+  } catch (e) {}
+}
+
+function loadSavedUserData() {
+  try {
+    const raw = localStorage.getItem('en_fast_profile');
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.name) document.getElementById('inName').value = d.name;
+    if (d.age) document.getElementById('inAge').value = d.age;
+    if (d.job) document.getElementById('inJob').value = d.job;
+    if (d.work) document.getElementById('inWork').value = d.work;
+    if (d.marital) document.getElementById('inMarital').value = d.marital;
+    if (d.spouseJob) document.getElementById('inSpouseJob').value = d.spouseJob;
+    if (d.kids) document.getElementById('inKids').value = d.kids;
+    if (d.siblings) document.getElementById('inSiblings').value = d.siblings;
+    if (d.hobbies) document.getElementById('inHobbies').value = d.hobbies;
+    if (d.freeTime) document.getElementById('inFreeTime').value = d.freeTime;
+    if (d.favFood) document.getElementById('inFavFood').value = d.favFood;
+    if (d.favOther) document.getElementById('inFavOther').value = d.favOther;
+  } catch (e) {}
+}
+
+const EN_TO_VI_PHRASES = [
+  ["playing the guitar", "chơi đàn guitar"],
+  ["playing football", "chơi bóng đá"],
+  ["listening to music", "nghe nhạc"],
+  ["watching movies", "xem phim"],
+  ["reading books", "đọc sách"],
+  ["traveling", "du lịch"],
+  ["cooking", "nấu ăn"],
+  ["swimming", "bơi lội"],
+  ["running", "chạy bộ"],
+  ["jogging", "chạy bộ"],
+  ["drinking coffee", "uống cà phê"],
+  ["drink coffee with friends", "uống cà phê với bạn bè"],
+  ["play with my kids", "chơi với các con"],
+  ["relax at home", "thư giãn ở nhà"],
+  ["relax and watch movies", "thư giãn và xem phim"],
+  ["an engineer", "kỹ sư"],
+  ["a teacher", "giáo viên"],
+  ["a doctor", "bác sĩ"],
+  ["a nurse", "y tá"],
+  ["an accountant", "kế toán"],
+  ["a businessman", "doanh nhân"],
+  ["a businesswoman", "nữ doanh nhân"],
+  ["an office worker", "nhân viên văn phòng"],
+  ["a software developer", "lập trình viên"],
+  ["a tech company in ho chi minh city", "một công ty công nghệ ở TP.HCM"],
+  ["a school in hanoi", "một trường học ở Hà Nội"],
+  ["a company in vietnam", "một công ty ở Việt Nam"],
+  ["at home", "tại nhà"],
+  ["home", "nhà"],
+  ["one son", "một con trai"],
+  ["one daughter", "một con gái"],
+  ["two children", "hai con"],
+  ["one child", "một con"],
+  ["no children yet", "chưa có con"],
+  ["an only child", "con một"],
+  ["older brother", "anh trai"],
+  ["younger brother", "em trai"],
+  ["older sister", "chị gái"],
+  ["younger sister", "em gái"],
+  ["one brother", "một anh/em trai"],
+  ["one sister", "một chị/em gái"],
+  ["two younger sisters", "hai em gái"],
+  ["two younger sister", "hai em gái"],
+  ["football and blue", "bóng đá và màu xanh dương"],
+  ["swimming and green", "bơi lội và màu xanh lá"],
+  ["pho", "Phở"],
+  ["bun cha", "Bún chả"],
+  ["seafood", "hải sản"],
+  ["soup", "súp / canh"],
+  ["one younger brother", "một em trai"],
+  ["one older brother", "một anh trai"],
+  ["one younger sister", "một em gái"],
+  ["one older sister", "một chị gái"],
+  ["read books", "đọc sách"],
+  ["watch movies", "xem phim"],
+  ["listen to music", "nghe nhạc"],
+  ["play football", "chơi bóng đá"],
+  ["play the guitar", "chơi đàn guitar"]
+];
+
+function translatePhraseToVi(text) {
+  let out = String(text || "").trim();
+  if (!out) return out;
+  const lower = out.toLowerCase();
+  const exact = EN_TO_VI_PHRASES.find(([en]) => en.toLowerCase() === lower);
+  if (exact) return exact[1];
+
+  // Split by comma / 'and' to translate clauses reliably
+  const parts = out.split(/(\band\b|,)/gi);
+  const sorted = [...EN_TO_VI_PHRASES].sort((a, b) => b[0].length - a[0].length);
+
+  return parts.map(part => {
+    const t = part.trim();
+    if (!t) return part;
+    if (/^and$/i.test(t)) return 'và';
+    if (t === ',') return ',';
+    const tl = t.toLowerCase();
+    const hit = sorted.find(([en]) => en.toLowerCase() === tl);
+    if (hit) return hit[1];
+    let res = t;
+    for (const [en, vi] of sorted) {
+      const idx = res.toLowerCase().indexOf(en.toLowerCase());
+      if (idx !== -1) {
+        res = res.slice(0, idx) + vi + res.slice(idx + en.length);
+      }
+    }
+    return res;
+  }).join(' ').replace(/\s+,/g, ',').replace(/\s+/g, ' ').trim();
+}
+
+function fixEnglishPluralPhrases(text) {
+  let out = String(text || "").trim();
+  if (!out) return out;
+  out = out.replace(/\b(two|three|four|five|six|seven|eight|nine|ten)\s+older\s+brother\b/gi, '$1 older brothers');
+  out = out.replace(/\b(two|three|four|five|six|seven|eight|nine|ten)\s+younger\s+brother\b/gi, '$1 younger brothers');
+  out = out.replace(/\b(two|three|four|five|six|seven|eight|nine|ten)\s+older\s+sister\b/gi, '$1 older sisters');
+  out = out.replace(/\b(two|three|four|five|six|seven|eight|nine|ten)\s+younger\s+sister\b/gi, '$1 younger sisters');
+  out = out.replace(/\b(two|three|four|five|six|seven|eight|nine|ten)\s+brother\b/gi, '$1 brothers');
+  out = out.replace(/\b(two|three|four|five|six|seven|eight|nine|ten)\s+sister\b/gi, '$1 sisters');
+  return out;
+}
+
+function buildScriptLines() {
+  const d = getUserData();
+  const jobVi = translatePhraseToVi(d.job);
+  const workVi = translatePhraseToVi(d.work);
+  const spouseJobVi = translatePhraseToVi(d.spouseJob);
+  const kidsVi = translatePhraseToVi(d.kids);
+  const siblingsEn = fixEnglishPluralPhrases(d.siblings);
+  const siblingsVi = translatePhraseToVi(siblingsEn);
+  const hobbiesVi = translatePhraseToVi(d.hobbies);
+  const freeTimeVi = translatePhraseToVi(d.freeTime);
+  const favFoodVi = translatePhraseToVi(d.favFood);
+  const favOtherVi = translatePhraseToVi(d.favOther);
+
+  const maritalEn = d.marital === 'married'
+    ? `I'm married, and my spouse is ${d.spouseJob}.`
+    : `I'm currently single.`;
+  const maritalVi = d.marital === 'married'
+    ? `Tôi đã kết hôn, và vợ/chồng tôi làm nghề ${spouseJobVi}.`
+    : `Hiện tại tôi đang độc thân.`;
+
+  return [
+    {
+      en: `Hello everyone! My name is ${d.name}, and I'm ${d.age} years old.`,
+      vi: `Xin chào mọi người! Tên tôi là ${d.name}, và tôi ${d.age} tuổi.`
+    },
+    {
+      en: `I'm ${d.job}, and I work at ${d.work}.`,
+      vi: `Tôi là ${jobVi}, và tôi làm việc tại ${workVi}.`
+    },
+    {
+      en: maritalEn,
+      vi: maritalVi
+    },
+    {
+      en: `We have ${d.kids}.`,
+      vi: `Chúng tôi có ${kidsVi}.`
+    },
+    {
+      en: `Regarding my siblings, I have ${siblingsEn}.`,
+      vi: `Về anh chị em, tôi có ${siblingsVi}.`
+    },
+    {
+      en: `My hobbies are ${d.hobbies}.`,
+      vi: `Sở thích của tôi là ${hobbiesVi}.`
+    },
+    {
+      en: `In my free time, I usually ${d.freeTime}.`,
+      vi: `Vào thời gian rảnh, tôi thường ${freeTimeVi}.`
+    },
+    {
+      en: `My favorite food is ${d.favFood}, and my favorite sport and color are ${d.favOther}. Nice to meet you!`,
+      vi: `Món ăn yêu thích nhất của tôi là ${favFoodVi}, còn môn thể thao và màu sắc yêu thích là ${favOtherVi}. Rất vui được gặp bạn!`
+    }
+  ];
+}
+
+function escapeAttrText(str) {
+  return String(str || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'")
+    .replace(/"/g, '&quot;');
+}
+
+function generateScript() {
+  saveUserData();
+  const lines = buildScriptLines();
+  const container = document.getElementById('scriptOutput');
+  container.innerHTML = lines.map((item, index) => `
+    <div class="script-line">
+      <div>
+        <div class="en-text" translate="no">${index + 1}. ${item.en}</div>
+        <div class="vi-text" lang="vi" translate="no">${item.vi}</div>
+      </div>
+      <button class="btn-speak" onclick="speakText('${escapeAttrText(item.en)}')">🔊 Nghe</button>
+    </div>
+  `).join('');
+}
+
+function speakFullScript() {
+  const fullText = buildScriptLines().map(x => x.en).join(' ');
+  speakText(fullText);
+}
+
+// ================= TAB 2: PHẢN XẠ 5 GIÂY =================
+function getReflexPool() {
+  const d = getUserData();
+  const topic = document.getElementById('reflexTopic').value;
+  const all = [
+    {
+      topic: "basic",
+      label: "Tên & Tuổi",
+      qEn: "What's your name and how old are you?",
+      qVi: "Bạn tên gì và bao nhiêu tuổi?",
+      aEn: `My name is ${d.name}, and I'm ${d.age} years old.`,
+      aVi: `Tên tôi là ${d.name}, và tôi ${d.age} tuổi.`
+    },
+    {
+      topic: "basic",
+      label: "Nghề nghiệp",
+      qEn: "What do you do, and where do you work?",
+      qVi: "Bạn làm nghề gì và làm việc ở đâu?",
+      aEn: `I'm ${d.job}, and I work at ${d.work}.`,
+      aVi: `Tôi là ${d.job}, làm việc tại ${d.work}.`
+    },
+    {
+      topic: "family",
+      label: "Vợ / Chồng",
+      qEn: "Are you married? What does your wife or husband do?",
+      qVi: "Bạn kết hôn chưa? Vợ hoặc chồng bạn làm nghề gì?",
+      aEn: d.marital === 'married' ? `Yes, I'm married. My spouse is ${d.spouseJob}.` : `No, I'm single.`,
+      aVi: d.marital === 'married' ? `Rồi, tôi đã kết hôn. Vợ/chồng tôi làm ${d.spouseJob}.` : `Chưa, tôi độc thân.`
+    },
+    {
+      topic: "family",
+      label: "Con cái",
+      qEn: "Do you have any children?",
+      qVi: "Bạn có con chưa?",
+      aEn: `Yes, I have ${d.kids}.`,
+      aVi: `Tôi có ${d.kids}.`
+    },
+    {
+      topic: "family",
+      label: "Anh chị em",
+      qEn: "Do you have any brothers or sisters?",
+      qVi: "Bạn có anh chị em không?",
+      aEn: `I have ${d.siblings}.`,
+      aVi: `Tôi có ${d.siblings}.`
+    },
+    {
+      topic: "hobby",
+      label: "Sở thích",
+      qEn: "What are your hobbies?",
+      qVi: "Sở thích của bạn là gì?",
+      aEn: `I like ${d.hobbies}.`,
+      aVi: `Tôi thích ${d.hobbies}.`
+    },
+    {
+      topic: "hobby",
+      label: "Thì giờ rảnh",
+      qEn: "What do you usually do in your free time?",
+      qVi: "Bạn thường làm gì vào thời gian rảnh?",
+      aEn: `In my free time, I usually ${d.freeTime}.`,
+      aVi: `Lúc rảnh rỗi, tôi thường ${d.freeTime}.`
+    },
+    {
+      topic: "travel",
+      label: "Du lịch",
+      qEn: "How do I get to the airport from here?",
+      qVi: "Từ đây đi ra sân bay bằng cách nào?",
+      aEn: "You can take a taxi or the airport bus; it takes about 30 minutes.",
+      aVi: "Bạn có thể đi taxi hoặc xe buýt sân bay; mất khoảng 30 phút."
+    },
+    {
+      topic: "dining",
+      label: "Nhà hàng",
+      qEn: "Would you like anything to drink with your meal?",
+      qVi: "Bạn có muốn gọi đồ uống kèm bữa ăn không?",
+      aEn: "Just sparkling water with lemon, please.",
+      aVi: "Cho tôi nước có ga với chanh nhé."
+    },
+    {
+      topic: "shopping",
+      label: "Mua sắm",
+      qEn: "Can I pay by credit card here?",
+      qVi: "Ở đây có thể thanh toán bằng thẻ tín dụng không?",
+      aEn: "Yes, we accept Visa, Mastercard, and contactless payments.",
+      aVi: "Có, chúng tôi nhận Visa, Mastercard và thanh toán chạm."
+    },
+    {
+      topic: "work",
+      label: "Công việc",
+      qEn: "When is the weekly team sync?",
+      qVi: "Cuộc họp đồng bộ nhóm hằng tuần khi nào?",
+      aEn: "Every Monday at 10 AM in meeting room B.",
+      aVi: "Mỗi thứ Hai lúc 10 giờ sáng tại phòng họp B."
+    },
+    {
+      topic: "health",
+      label: "Sức khỏe",
+      qEn: "Do you have any allergies to medicine?",
+      qVi: "Bạn có dị ứng với loại thuốc nào không?",
+      aEn: "No, I don't have any known drug allergies.",
+      aVi: "Không, tôi không bị dị ứng thuốc nào."
+    },
+    {
+      topic: "hobby",
+      label: "Thứ thích nhất",
+      qEn: "What is your favorite food and favorite sport?",
+      qVi: "Món ăn và môn thể thao yêu thích nhất của bạn là gì?",
+      aEn: `My favorite food is ${d.favFood}, and I love ${d.favOther}.`,
+      aVi: `Món ăn thích nhất của tôi là ${d.favFood}, và tôi thích ${d.favOther}.`
+    },
+      {
+      topic: "economy",
+      label: "Kinh tế",
+      qEn: "How does inflation affect daily life?",
+      qVi: "Lạm phát ảnh hưởng thế nào đến cuộc sống hằng ngày?",
+      aEn: "Inflation increases living costs, so families have to budget more carefully.",
+      aVi: "Lạm phát làm tăng chi phí sinh hoạt, nên các gia đình phải chi tiêu cẩn thận hơn."
+    },
+    {
+      topic: "technology",
+      label: "Công nghệ",
+      qEn: "How has modern technology changed the way we work?",
+      qVi: "Công nghệ hiện đại đã thay đổi cách chúng ta làm việc như thế nào?",
+      aEn: "It makes remote work and global communication much faster and easier.",
+      aVi: "Nó giúp làm việc từ xa và giao tiếp toàn cầu nhanh chóng, dễ dàng hơn nhiều."
+    },
+    {
+      topic: "health_life",
+      label: "Sức khỏe & Lối sống",
+      qEn: "What do you do to stay healthy every day?",
+      qVi: "Bạn làm gì để giữ gìn sức khỏe mỗi ngày?",
+      aEn: "I exercise regularly, eat balanced meals, and get enough sleep.",
+      aVi: "Tôi tập thể dục đều đặn, ăn uống cân bằng và ngủ đủ giấc."
+    },
+    {
+      topic: "culture",
+      label: "Văn hóa",
+      qEn: "What makes Vietnamese culture special to visitors?",
+      qVi: "Điều gì làm nên nét đặc sắc của văn hóa Việt Nam đối với du khách?",
+      aEn: "Vietnam has rich traditions, colorful festivals, and warm hospitality.",
+      aVi: "Việt Nam có truyền thống phong phú, nhiều lễ hội rực rỡ và lòng hiếu khách nồng hậu."
+    },
+    {
+      topic: "war",
+      label: "Chiến sự",
+      qEn: "How do regional conflicts affect the world?",
+      qVi: "Các cuộc xung đột khu vực ảnh hưởng đến thế giới như thế nào?",
+      aEn: "They disrupt global supply chains and drive up food and energy prices.",
+      aVi: "Chúng làm gián đoạn chuỗi cung ứng toàn cầu và đẩy giá lương thực, năng lượng tăng cao."
+    },
+    {
+      topic: "disaster",
+      label: "Thiên tai",
+      qEn: "Why are early warning systems important during typhoons?",
+      qVi: "Tại sao hệ thống cảnh báo sớm lại quan trọng trong mùa bão?",
+      aEn: "They help people evacuate in time and reduce damage from floods and landslides.",
+      aVi: "Chúng giúp người dân sơ tán kịp thời và giảm thiệt hại do lũ lụt, sạt lở đất."
+    },
+    {
+      topic: "climate",
+      label: "Khí hậu",
+      qEn: "What can countries do to fight climate change?",
+      qVi: "Các quốc gia có thể làm gì để chống lại biến đổi khí hậu?",
+      aEn: "They can cut carbon emissions and switch to renewable energy.",
+      aVi: "Họ có thể cắt giảm khí thải carbon và chuyển sang năng lượng tái tạo."
+    },
+    {
+      topic: "football",
+      label: "Bóng đá",
+      qEn: "Why do people love watching football so much?",
+      qVi: "Tại sao mọi người lại thích xem bóng đá đến vậy?",
+      aEn: "Football brings thrilling goals and unites fans during big tournaments.",
+      aVi: "Bóng đá mang lại những bàn thắng kịch tính và gắn kết người hâm mộ trong các giải đấu lớn."
+    },
+    {
+      topic: "music",
+      label: "Âm nhạc",
+      qEn: "What kind of music do you listen to when you want to relax?",
+      qVi: "Bạn nghe thể loại nhạc nào khi muốn thư giãn?",
+      aEn: "I love listening to acoustic and pop music after a long day.",
+      aVi: "Tôi thích nghe nhạc acoustic và nhạc pop sau một ngày dài."
+    },
+    {
+      topic: "fashion",
+      label: "Thời trang",
+      qEn: "Do you prefer comfort or luxury trends in fashion?",
+      qVi: "Trong thời trang, bạn thích sự thoải mái hay chạy theo xu hướng xa xỉ?",
+      aEn: "I prefer a simple, comfortable style rather than expensive trends.",
+      aVi: "Tôi thích phong cách đơn giản, thoải mái hơn là chạy theo các xu hướng đắt đỏ."
+    },
+    {
+      topic: "school",
+      label: "Học đường",
+      qEn: "What skills should schools focus on today?",
+      qVi: "Trường học ngày nay nên chú trọng vào những kỹ năng nào?",
+      aEn: "Schools should focus on practical skills, foreign languages, and critical thinking.",
+      aVi: "Trường học nên chú trọng kỹ năng thực hành, ngoại ngữ và tư duy phản biện."
+    },
+    {
+      topic: "global_health",
+      label: "Y tế toàn cầu",
+      qEn: "Why is global health cooperation necessary?",
+      qVi: "Tại sao hợp tác y tế toàn cầu lại cần thiết?",
+      aEn: "It helps countries share vaccines and respond faster to new outbreaks.",
+      aVi: "Nó giúp các quốc gia chia sẻ vắc-xin và ứng phó nhanh hơn với các đợt bùng phát dịch mới."
+    },
+    {
+      topic: "strategy",
+      label: "Cạnh tranh chiến lược",
+      qEn: "How does strategic competition affect global trade?",
+      qVi: "Cạnh tranh chiến lược ảnh hưởng thế nào đến thương mại toàn cầu?",
+      aEn: "It reshapes supply chains and creates new technology alliances.",
+      aVi: "Nó định hình lại chuỗi cung ứng và tạo ra các liên minh công nghệ mới."
+    },
+    {
+      topic: "traffic",
+      label: "Giao thông",
+      qEn: "How can big cities solve rush-hour traffic jams?",
+      qVi: "Các thành phố lớn có thể giải quyết tắc đường giờ cao điểm bằng cách nào?",
+      aEn: "Developing public metro lines and buses helps reduce private vehicles.",
+      aVi: "Phát triển các tuyến tàu điện và xe buýt công cộng giúp giảm phương tiện cá nhân."
+    },
+    {
+      topic: "social_media",
+      label: "Mạng xã hội",
+      qEn: "What is one benefit and one risk of social media?",
+      qVi: "Một lợi ích và một rủi ro của mạng xã hội là gì?",
+      aEn: "It keeps us connected, but we must watch out for fake news.",
+      aVi: "Nó giúp chúng ta kết nối, nhưng chúng ta cần cảnh giác với tin giả."
+    },
+    {
+      topic: "ev",
+      label: "Xe điện",
+      qEn: "Why are more people switching to electric vehicles?",
+      qVi: "Tại sao ngày càng nhiều người chuyển sang dùng xe điện?",
+      aEn: "Electric cars reduce emissions and save money on fuel.",
+      aVi: "Xe điện giúp giảm khí thải và tiết kiệm chi phí nhiên liệu."
+    },
+    {
+      topic: "religion",
+      label: "Tôn giáo",
+      qEn: "Why do people visit pagodas or churches on holidays?",
+      qVi: "Tại sao mọi người thường đi chùa hoặc nhà thờ vào các dịp lễ?",
+      aEn: "People go there to pray for peace, health, and good luck for their families.",
+      aVi: "Mọi người đến đó để cầu bình an, sức khỏe và may mắn cho gia đình."
+    },
+    {
+      topic: "ai",
+      label: "Trí tuệ nhân tạo",
+      qEn: "How is artificial intelligence helping office workers?",
+      qVi: "Trí tuệ nhân tạo đang giúp ích gì cho nhân viên văn phòng?",
+      aEn: "AI speeds up writing, translation, and data analysis tasks.",
+      aVi: "AI giúp tăng tốc các công việc viết lách, dịch thuật và phân tích dữ liệu."
+    },
+    {
+      topic: "games",
+      label: "Games",
+      qEn: "How can playing video games be positive?",
+      qVi: "Việc chơi trò chơi điện tử có thể mang lại mặt tích cực nào?",
+      aEn: "Playing in moderation relieves stress and improves teamwork skills.",
+      aVi: "Chơi điều độ giúp giảm căng thẳng và cải thiện kỹ năng làm việc nhóm."
+    },
+
+];
+  return topic === 'all' ? all : all.filter(x => x.topic === topic);
+}
+
+function loadReflexCard(speakNow = true) {
+  clearInterval(reflexTimer);
+  stopMic();
+  const pool = getReflexPool();
+  if (currentReflexIndex >= pool.length) currentReflexIndex = 0;
+  const item = pool[currentReflexIndex];
+  const cardToken = ++reflexCardToken;
+
+  document.getElementById('reflexBadge').textContent = item.label;
+  document.getElementById('reflexQuestionEn').textContent = item.qEn;
+  document.getElementById('reflexQuestionVi').textContent = item.qVi;
+  document.getElementById('reflexAnswerEn').textContent = item.aEn;
+  document.getElementById('reflexAnswerVi').textContent = item.aVi;
+  document.getElementById('reflexAnswerBox').classList.remove('show');
+  document.getElementById('reflexTranscriptBox').style.display = 'none';
+  document.getElementById('reflexEvalBadge').innerHTML = '';
+
+  const circle = document.getElementById('timerCircle');
+  circle.classList.remove('urgent');
+  countdownValue = 5;
+  circle.textContent = countdownValue;
+
+  const start5sThinkingAndMic = () => {
+    if (cardToken !== reflexCardToken) return;
+    const autoTimer = document.getElementById('autoTimerCheck').checked;
+    if (!autoTimer) {
+      document.getElementById('reflexMicStatus').textContent = '✅ Đã đọc xong câu hỏi. Bạn có thể bấm 🎤 để trả lời.';
+      return;
+    }
+
+    countdownValue = 5;
+    circle.classList.remove('urgent', 'expired');
+    circle.textContent = countdownValue;
+    document.getElementById('reflexMicStatus').textContent = '⏳ Đã đọc xong câu hỏi — Suy nghĩ 5 giây (hoặc ít hơn) để trả lời...';
+    startMic('reflex', { silenceMs: 3000 });
+
+    reflexTimer = setInterval(() => {
+      if (cardToken !== reflexCardToken) {
+        clearInterval(reflexTimer);
+        return;
+      }
+      countdownValue--;
+      if (countdownValue > 0) {
+        circle.textContent = countdownValue;
+        if (countdownValue <= 2) circle.classList.add('urgent');
+      } else {
+        clearInterval(reflexTimer);
+        circle.classList.remove('urgent');
+        circle.classList.add('expired');
+        circle.textContent = "hết 5s";
+        document.getElementById('reflexMicStatus').textContent = '⏱️ Hết 5 giây suy nghĩ.';
+      }
+    }, 1000);
+  };
+
+  if (speakNow !== false) {
+    circle.textContent = "🔊";
+    document.getElementById('reflexMicStatus').textContent = '🔊 Máy đang đọc câu hỏi...';
+    speakText(item.qEn, start5sThinkingAndMic);
+  } else {
+    start5sThinkingAndMic();
+  }
+}
+
+function nextReflexCard() {
+  currentReflexIndex++;
+  loadReflexCard(true);
+}
+
+function revealReflexAnswer() {
+  reflexCardToken++;
+  clearInterval(reflexTimer);
+  document.getElementById('reflexAnswerBox').classList.add('show');
+}
+
+function speakCurrentReflexQuestion() {
+  const pool = getReflexPool();
+  speakText(pool[currentReflexIndex % pool.length].qEn);
+}
+
+function speakCurrentReflexAnswer() {
+  const pool = getReflexPool();
+  speakText(pool[currentReflexIndex % pool.length].aEn);
+}
+
+// ================= TAB 3: CÂU HỎI MỞ RỘNG BẢN XỨ =================
+function renderNativeList() {
+  const filter = document.getElementById('nativeFilter').value;
+  const list = filter === 'all' ? nativeQA : nativeQA.filter(x => x.topic === filter);
+  const container = document.getElementById('nativeListContainer');
+  container.innerHTML = list.map(item => `
+    <div class="qa-item">
+      <div class="qa-header">
+        <div>
+          <span class="badge badge-native">Câu hỏi bản xứ</span>
+          <div class="en-text">❓ ${item.qEn}</div>
+          <div class="vi-text" lang="vi" translate="no">${item.qVi}</div>
+        </div>
+        <button class="btn-speak" onclick="speakText(\`${item.qEn.replace(/'/g, "\\'")}\)">🔊 Hỏi</button>
+      </div>
+      <div class="qa-answer" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <div class="en-text" style="color:#047857;">💬 ${item.aEn}</div>
+          <div class="vi-text" lang="vi" translate="no">${item.aVi}</div>
+        </div>
+        <button class="btn-speak" onclick="speakText(\`${item.aEn.replace(/'/g, "\\'")}\`)}\`)">🔊 Đáp</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ================= TAB 4: TRẮC NGHIỆM NGHE =================
+function startQuiz() {
+  const topic = document.getElementById('quizTopicSelect').value;
+  currentQuizList = topic === 'all' ? [...quizBank] : quizBank.filter(x => x.topic === topic);
+  // Xáo trộn câu hỏi
+  currentQuizList.sort(() => Math.random() - 0.5);
+  currentQuizIndex = 0;
+  quizScore = 0;
+  quizTotal = 0;
+  quizPoints = 0;
+  milestone100Triggered = false;
+  updateQuizScoreUI();
+  renderQuizQuestion();
+}
+
+function updateQuizScoreUI() {
+  document.getElementById('quizScore').textContent = quizScore;
+  document.getElementById('quizTotal').textContent = quizTotal;
+  const ptsEl = document.getElementById('quizPoints');
+  if (ptsEl) ptsEl.textContent = quizPoints;
+  const hp = document.getElementById('hudPoints');
+  const hs = document.getElementById('hudScore');
+  const ht = document.getElementById('hudTotal');
+  if (hp) hp.textContent = quizPoints;
+  if (hs) hs.textContent = quizScore;
+  if (ht) ht.textContent = quizTotal;
+}
+
+function resetQuizPoints() {
+  quizPoints = 0;
+  quizScore = 0;
+  quizTotal = 0;
+  milestone100Triggered = false;
+  const banner = document.getElementById('quizVerdictBanner');
+  if (banner) { banner.className = 'verdict-banner'; banner.textContent = ''; }
+  const hv = document.getElementById('hudVerdict');
+  if (hv) hv.textContent = '';
+  updateQuizScoreUI();
+}
+
+function renderQuizQuestion() {
+  quizAnswered = false;
+  const q = currentQuizList[currentQuizIndex % currentQuizList.length];
+  document.getElementById('quizTranscript').style.display = 'none';
+  document.getElementById('quizTranscript').textContent = `Câu hỏi: "${q.qEn}"`;
+  const banner = document.getElementById('quizVerdictBanner');
+  if (banner) { banner.className = 'verdict-banner'; banner.textContent = ''; }
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('btnNextQuiz').style.display = 'none';
+
+  const optsContainer = document.getElementById('quizOptionsContainer');
+  optsContainer.innerHTML = q.options.map((optText, idx) => `
+    <button class="quiz-opt" onclick="checkQuizAnswer(${idx}, this)">
+      ${String.fromCharCode(65 + idx)}. ${optText}
+    </button>
+  `).join('');
+}
+
+function playQuizAudio() {
+  const q = currentQuizList[currentQuizIndex % currentQuizList.length];
+  speakText(q.qEn);
+}
+
+function toggleQuizTranscript() {
+  const el = document.getElementById('quizTranscript');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function checkQuizAnswer(selectedIdx, btnEl) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const q = currentQuizList[currentQuizIndex % currentQuizList.length];
+  const buttons = document.querySelectorAll('.quiz-opt');
+
+  if (selectedIdx === q.correct) {
+    btnEl.classList.add('correct');
+    recordPracticeVerdict(true, 10);
+    document.getElementById('quizFeedback').innerHTML = `<span style="color:var(--success);">✅ Chính xác! Câu hỏi là: "${q.qEn}"</span>`;
+  } else {
+    btnEl.classList.add('wrong');
+    buttons[q.correct].classList.add('correct');
+    recordPracticeVerdict(false, 0);
+    document.getElementById('quizFeedback').innerHTML = `<span style="color:var(--danger);">❌ Chưa đúng. Câu hỏi là: "${q.qEn}"</span>`;
+  }
+
+  buttons.forEach(b => b.disabled = true);
+  document.getElementById('btnNextQuiz').style.display = 'inline-block';
+}
+
+function nextQuizQuestion() {
+  currentQuizIndex++;
+  renderQuizQuestion();
+  playQuizAudio();
+}
+
+// ================= ĐIỀU HƯỚNG & MODAL =================
+function switchTab(tabId, btnEl) {
+  reflexCardToken++;
+  clearInterval(reflexTimer);
+  stopSpeech();
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btnEl.classList.add('active');
+
+  if (tabId === 'reflexTab') loadReflexCard(true);
+  if (tabId === 'quizTab' && currentQuizList.length === 0) startQuiz();
+  if (tabId === 'translateTab') loadTranslateCard(true);
+  if (tabId === 'enToViTab') loadEnToViCard(true);
+}
+
+function toggleGuide(show) {
+  const modal = document.getElementById('guideModal');
+  if (show) modal.classList.add('open');
+  else modal.classList.remove('open');
+}
+
+// Khởi chạy ban đầu
+
+// ================= TAB 6: TỰ DỊCH SANG TIẾNG ANH (TÁCH RIÊNG HỎI & ĐÁP • 5 GIÂY) =================
+let trIndex = 0;
+let trQTimer = null;
+let trATimer = null;
+let trQCountdown = 5;
+let trACountdown = 5;
+let trRecognizer = null;
+let trActivePart = null; // 'q' | 'a'
+let trQGraded = false;
+let trAGraded = false;
+
+function getTranslatePool() {
+  const d = getUserData();
+  const topic = document.getElementById('translateTopic').value;
+  const all = [
+    { topic: 'basic', label: 'Tên & Tuổi', qVi: 'Tên bạn là gì và bạn bao nhiêu tuổi?', aVi: `Tên tôi là ${d.name}, và tôi ${d.age} tuổi.`, qEn: "What's your name and how old are you?", aEn: `My name is ${d.name}, and I'm ${d.age} years old.` },
+    { topic: 'basic', label: 'Nghề nghiệp', qVi: 'Bạn làm nghề gì và làm việc ở đâu?', aVi: `Tôi là ${d.job}, làm việc tại ${d.work}.`, qEn: "What do you do, and where do you work?", aEn: `I'm ${d.job}, and I work at ${d.work}.` },
+    { topic: 'family', label: 'Hôn nhân', qVi: 'Bạn kết hôn chưa? Vợ/chồng bạn làm nghề gì?', aVi: d.marital === 'married' ? `Rồi, vợ/chồng tôi làm ${d.spouseJob}.` : 'Chưa, tôi độc thân.', qEn: "Are you married? What does your spouse do?", aEn: d.marital === 'married' ? `Yes, I'm married. My spouse is ${d.spouseJob}.` : "I'm single." },
+    { topic: 'family', label: 'Con cái', qVi: 'Bạn có con chưa?', aVi: `Tôi có ${d.kids}.`, qEn: "Do you have any children?", aEn: `I have ${d.kids}.` },
+    { topic: 'hobby', label: 'Sở thích', qVi: 'Sở thích của bạn là gì?', aVi: `Tôi thích ${d.hobbies}.`, qEn: "What are your hobbies?", aEn: `I like ${d.hobbies}.` },
+    { topic: 'travel', label: 'Du lịch', qVi: 'Từ đây đi ra sân bay bằng cách nào?', aVi: 'Bạn có thể đi taxi hoặc xe buýt sân bay.', qEn: "How do I get to the airport?", aEn: "You can take a taxi or the airport bus." },
+    { topic: 'dining', label: 'Nhà hàng', qVi: 'Cho tôi tính tiền nhé?', aVi: 'Vâng, chúng tôi có thể thanh toán thẻ hoặc tiền mặt.', qEn: "Can I get the bill please?", aEn: "Yes, we can pay by card or cash." },
+    { topic: 'shopping', label: 'Mua sắm', qVi: 'Áo này có cỡ lớn hơn không?', aVi: 'Để tôi kiểm tra trong kho.', qEn: "Do you have this in a larger size?", aEn: "Let me check in the stockroom." },
+    { topic: 'work', label: 'Công việc', qVi: 'Chúng ta dời cuộc họp sang sáng mai được không?', aVi: 'Được, 9:30 sáng tôi rảnh.', qEn: "Can we reschedule the meeting to tomorrow morning?", aEn: "Yes, 9:30 AM works for me." },
+    { topic: 'health', label: 'Sức khỏe', qVi: 'Bạn có dị ứng thuốc nào không?', aVi: 'Không, tôi không bị dị ứng thuốc nào.', qEn: "Do you have any allergies to medicine?", aEn: "No, I don't have any known drug allergies." },
+    {
+      topic: 'economy',
+      label: 'Kinh tế',
+      qVi: 'Lạm phát ảnh hưởng thế nào đến cuộc sống hằng ngày?',
+      aVi: 'Lạm phát làm tăng chi phí sinh hoạt, nên các gia đình phải chi tiêu cẩn thận hơn.',
+      qEn: 'How does inflation affect daily life?',
+      aEn: 'Inflation increases living costs, so families have to budget more carefully.'
+    },
+    {
+      topic: 'technology',
+      label: 'Công nghệ',
+      qVi: 'Công nghệ hiện đại đã thay đổi cách chúng ta làm việc như thế nào?',
+      aVi: 'Nó giúp làm việc từ xa và giao tiếp toàn cầu nhanh chóng, dễ dàng hơn nhiều.',
+      qEn: 'How has modern technology changed the way we work?',
+      aEn: 'It makes remote work and global communication much faster and easier.'
+    },
+    {
+      topic: 'health_life',
+      label: 'Sức khỏe & Lối sống',
+      qVi: 'Bạn làm gì để giữ gìn sức khỏe mỗi ngày?',
+      aVi: 'Tôi tập thể dục đều đặn, ăn uống cân bằng và ngủ đủ giấc.',
+      qEn: 'What do you do to stay healthy every day?',
+      aEn: 'I exercise regularly, eat balanced meals, and get enough sleep.'
+    },
+    {
+      topic: 'culture',
+      label: 'Văn hóa',
+      qVi: 'Điều gì làm nên nét đặc sắc của văn hóa Việt Nam đối với du khách?',
+      aVi: 'Việt Nam có truyền thống phong phú, nhiều lễ hội rực rỡ và lòng hiếu khách nồng hậu.',
+      qEn: 'What makes Vietnamese culture special to visitors?',
+      aEn: 'Vietnam has rich traditions, colorful festivals, and warm hospitality.'
+    },
+    {
+      topic: 'war',
+      label: 'Chiến sự',
+      qVi: 'Các cuộc xung đột khu vực ảnh hưởng đến thế giới như thế nào?',
+      aVi: 'Chúng làm gián đoạn chuỗi cung ứng toàn cầu và đẩy giá lương thực, năng lượng tăng cao.',
+      qEn: 'How do regional conflicts affect the world?',
+      aEn: 'They disrupt global supply chains and drive up food and energy prices.'
+    },
+    {
+      topic: 'disaster',
+      label: 'Thiên tai',
+      qVi: 'Tại sao hệ thống cảnh báo sớm lại quan trọng trong mùa bão?',
+      aVi: 'Chúng giúp người dân sơ tán kịp thời và giảm thiệt hại do lũ lụt, sạt lở đất.',
+      qEn: 'Why are early warning systems important during typhoons?',
+      aEn: 'They help people evacuate in time and reduce damage from floods and landslides.'
+    },
+    {
+      topic: 'climate',
+      label: 'Khí hậu',
+      qVi: 'Các quốc gia có thể làm gì để chống lại biến đổi khí hậu?',
+      aVi: 'Họ có thể cắt giảm khí thải carbon và chuyển sang năng lượng tái tạo.',
+      qEn: 'What can countries do to fight climate change?',
+      aEn: 'They can cut carbon emissions and switch to renewable energy.'
+    },
+    {
+      topic: 'football',
+      label: 'Bóng đá',
+      qVi: 'Tại sao mọi người lại thích xem bóng đá đến vậy?',
+      aVi: 'Bóng đá mang lại những bàn thắng kịch tính và gắn kết người hâm mộ trong các giải đấu lớn.',
+      qEn: 'Why do people love watching football so much?',
+      aEn: 'Football brings thrilling goals and unites fans during big tournaments.'
+    },
+    {
+      topic: 'music',
+      label: 'Âm nhạc',
+      qVi: 'Bạn nghe thể loại nhạc nào khi muốn thư giãn?',
+      aVi: 'Tôi thích nghe nhạc acoustic và nhạc pop sau một ngày làm việc dài.',
+      qEn: 'What kind of music do you listen to when you want to relax?',
+      aEn: 'I love listening to acoustic and pop music after a long day.'
+    },
+    {
+      topic: 'fashion',
+      label: 'Thời trang',
+      qVi: 'Trong thời trang, bạn thích sự thoải mái hay chạy theo xu hướng xa xỉ?',
+      aVi: 'Tôi thích phong cách đơn giản, thoải mái hơn là chạy theo các xu hướng đắt đỏ.',
+      qEn: 'Do you prefer comfort or luxury trends in fashion?',
+      aEn: 'I prefer a simple, comfortable style rather than expensive trends.'
+    },
+    {
+      topic: 'school',
+      label: 'Học đường',
+      qVi: 'Trường học ngày nay nên chú trọng vào những kỹ năng nào?',
+      aVi: 'Trường học nên chú trọng kỹ năng thực hành, ngoại ngữ và tư duy phản biện.',
+      qEn: 'What skills should schools focus on today?',
+      aEn: 'Schools should focus on practical skills, foreign languages, and critical thinking.'
+    },
+    {
+      topic: 'global_health',
+      label: 'Y tế toàn cầu',
+      qVi: 'Tại sao hợp tác y tế toàn cầu lại cần thiết?',
+      aVi: 'Nó giúp các quốc gia chia sẻ vắc-xin và ứng phó nhanh hơn với các đợt bùng phát dịch mới.',
+      qEn: 'Why is global health cooperation necessary?',
+      aEn: 'It helps countries share vaccines and respond faster to new outbreaks.'
+    },
+    {
+      topic: 'strategy',
+      label: 'Cạnh tranh chiến lược',
+      qVi: 'Cạnh tranh chiến lược ảnh hưởng thế nào đến thương mại toàn cầu?',
+      aVi: 'Nó định hình lại chuỗi cung ứng và tạo ra các liên minh công nghệ mới.',
+      qEn: 'How does strategic competition affect global trade?',
+      aEn: 'It reshapes supply chains and creates new technology alliances.'
+    },
+    {
+      topic: 'traffic',
+      label: 'Giao thông',
+      qVi: 'Các thành phố lớn có thể giải quyết tắc đường giờ cao điểm bằng cách nào?',
+      aVi: 'Phát triển các tuyến tàu điện và xe buýt công cộng giúp giảm phương tiện cá nhân.',
+      qEn: 'How can big cities solve rush-hour traffic jams?',
+      aEn: 'Developing public metro lines and buses helps reduce private vehicles.'
+    },
+    {
+      topic: 'social_media',
+      label: 'Mạng xã hội',
+      qVi: 'Một lợi ích và một rủi ro của mạng xã hội là gì?',
+      aVi: 'Mạng xã hội giúp chúng ta kết nối, nhưng cần cảnh giác với tin giả.',
+      qEn: 'What is one benefit and one risk of social media?',
+      aEn: 'Social media keeps us connected, but we should watch out for fake news.'
+    },
+    {
+      topic: 'ev',
+      label: 'Xe điện',
+      qVi: 'Tại sao ngày càng nhiều người chuyển sang dùng xe điện?',
+      aVi: 'Xe điện giúp giảm khí thải và tiết kiệm chi phí nhiên liệu.',
+      qEn: 'Why are more people switching to electric vehicles?',
+      aEn: 'Electric vehicles reduce emissions and save money on fuel.'
+    },
+    {
+      topic: 'religion',
+      label: 'Tôn giáo',
+      qVi: 'Tại sao mọi người thường đi chùa hoặc nhà thờ vào các dịp lễ?',
+      aVi: 'Mọi người đến đó để cầu bình an, sức khỏe và may mắn cho gia đình.',
+      qEn: 'Why do people visit pagodas or churches on holidays?',
+      aEn: 'People go there to pray for peace, health, and good luck for their families.'
+    },
+    {
+      topic: 'ai',
+      label: 'Trí tuệ nhân tạo',
+      qVi: 'Trí tuệ nhân tạo đang giúp ích gì cho nhân viên văn phòng?',
+      aVi: 'AI giúp tăng tốc các công việc viết lách, dịch thuật và phân tích dữ liệu.',
+      qEn: 'How is artificial intelligence helping office workers?',
+      aEn: 'AI speeds up writing, translation, and data analysis tasks.'
+    },
+    {
+      topic: 'games',
+      label: 'Games',
+      qVi: 'Việc chơi trò chơi điện tử có thể mang lại mặt tích cực nào?',
+      aVi: 'Chơi điều độ giúp giảm căng thẳng và cải thiện kỹ năng làm việc nhóm.',
+      qEn: 'How can playing video games be positive?',
+      aEn: 'Playing in moderation relieves stress and improves teamwork skills.'
+    },
+
+  ];
+  return topic === 'all' ? all : all.filter(x => x.topic === topic);
+}
+
+function stopTranslateTimers() {
+  clearInterval(trQTimer);
+  clearInterval(trATimer);
+  trQTimer = null;
+  trATimer = null;
+}
+
+function stopTranslateMic() {
+  if (trRecognizer) {
+    try { trRecognizer.abort(); } catch (e) {}
+    trRecognizer = null;
+  }
+  trActivePart = null;
+  const qBtn = document.getElementById('trQMicBtn');
+  const aBtn = document.getElementById('trAMicBtn');
+  if (qBtn) { qBtn.classList.remove('recording'); qBtn.textContent = '🎤 Đọc câu hỏi EN'; }
+  if (aBtn) { aBtn.classList.remove('recording'); aBtn.textContent = '🎤 Đọc câu đáp EN'; }
+}
+
+function loadTranslateCard(speakVi = true) {
+  stopTranslateTimers();
+  stopTranslateMic();
+  trQGraded = false;
+  trAGraded = false;
+
+  const pool = getTranslatePool();
+  if (trIndex >= pool.length) trIndex = 0;
+  const item = pool[trIndex];
+
+  document.getElementById('trBadge').textContent = item.label + ' • Hỏi & Đáp Tách Rời';
+  document.getElementById('trQuestionVi').textContent = item.qVi;
+  document.getElementById('trAnswerVi').textContent = item.aVi;
+  document.getElementById('trQuestionEn').textContent = item.qEn;
+  document.getElementById('trAnswerEn').textContent = item.aEn;
+
+  document.getElementById('trQAnswerReveal').style.display = 'none';
+  document.getElementById('trAAnswerReveal').style.display = 'none';
+  document.getElementById('trQBox').style.display = 'none';
+  document.getElementById('trABox').style.display = 'none';
+  document.getElementById('trQEval').innerHTML = '';
+  document.getElementById('trAEval').innerHTML = '';
+  document.getElementById('trQStatus').textContent = '';
+  document.getElementById('trAStatus').textContent = '';
+
+  trQCountdown = 5;
+  trACountdown = 5;
+  const qCircle = document.getElementById('trQTimerCircle');
+  const aCircle = document.getElementById('trATimerCircle');
+  qCircle.classList.remove('urgent');
+  aCircle.classList.remove('urgent');
+  qCircle.textContent = '5';
+  aCircle.textContent = '5';
+
+  if (speakVi) {
+    startTranslateQuestionPhase();
+  }
+}
+
+function startTranslateQuestionPhase() {
+  clearInterval(trQTimer);
+  stopTranslateMic();
+  const pool = getTranslatePool();
+  const item = pool[trIndex % pool.length];
+
+  const qCircle = document.getElementById('trQTimerCircle');
+  qCircle.classList.remove('urgent', 'expired');
+  qCircle.textContent = '🔊';
+  document.getElementById('trQStatus').textContent = '🔊 Máy đang đọc câu hỏi tiếng Việt...';
+
+  const beginUserTurn = () => {
+    const autoTimer = document.getElementById('translateAutoTimer') && document.getElementById('translateAutoTimer').checked;
+    if (!autoTimer) {
+      qCircle.textContent = '🎙️';
+      document.getElementById('trQStatus').textContent = '✅ Đã đọc xong. Bạn có thể bấm 🎤 để trả lời.';
+      return;
+    }
+    trQCountdown = 5;
+    qCircle.classList.remove('urgent', 'expired');
+    qCircle.textContent = trQCountdown;
+    document.getElementById('trQStatus').textContent = '⏳ Đến lượt bạn (5 giây hoặc ít hơn)...';
+    startTranslateMicPart('q', { silenceMs: 3000 });
+
+    trQTimer = setInterval(() => {
+      trQCountdown--;
+      if (trQCountdown > 0) {
+        qCircle.textContent = trQCountdown;
+        if (trQCountdown <= 2) qCircle.classList.add('urgent');
+      } else {
+        clearInterval(trQTimer);
+        qCircle.classList.remove('urgent');
+        qCircle.classList.add('expired');
+        qCircle.textContent = 'Hết!';
+        document.getElementById('trQStatus').textContent = '⏱️ Hết 5 giây.';
+      }
+    }, 1000);
+  };
+
+  speakTextWithCallback(item.qVi, 'vi-VN', beginUserTurn);
+}
+
+function startTranslateAnswerPhase() {
+  clearInterval(trATimer);
+  stopTranslateMic();
+  const pool = getTranslatePool();
+  const item = pool[trIndex % pool.length];
+
+  const aCircle = document.getElementById('trATimerCircle');
+  aCircle.classList.remove('urgent', 'expired');
+  aCircle.textContent = '🔊';
+  document.getElementById('trAStatus').textContent = '🔊 Máy đang đọc câu đáp tiếng Việt...';
+
+  const beginUserTurn = () => {
+    const autoTimer = document.getElementById('translateAutoTimer') && document.getElementById('translateAutoTimer').checked;
+    if (!autoTimer) {
+      aCircle.textContent = '🎙️';
+      document.getElementById('trAStatus').textContent = '✅ Đã đọc xong. Bạn có thể bấm 🎤 để trả lời.';
+      return;
+    }
+    trACountdown = 5;
+    aCircle.classList.remove('urgent', 'expired');
+    aCircle.textContent = trACountdown;
+    document.getElementById('trAStatus').textContent = '⏳ Đến lượt bạn (5 giây hoặc ít hơn)...';
+    startTranslateMicPart('a', { silenceMs: 3000 });
+
+    trATimer = setInterval(() => {
+      trACountdown--;
+      if (trACountdown > 0) {
+        aCircle.textContent = trACountdown;
+        if (trACountdown <= 2) aCircle.classList.add('urgent');
+      } else {
+        clearInterval(trATimer);
+        aCircle.classList.remove('urgent');
+        aCircle.classList.add('expired');
+        aCircle.textContent = 'Hết!';
+        document.getElementById('trAStatus').textContent = '⏱️ Hết 5 giây.';
+      }
+    }, 1000);
+  };
+
+  speakTextWithCallback(item.aVi, 'vi-VN', beginUserTurn);
+}
+
+function nextTranslateCard() {
+  trIndex++;
+  loadTranslateCard(true);
+}
+
+function revealTranslateEn() {
+  stopTranslateTimers();
+  document.getElementById('trQAnswerReveal').style.display = 'block';
+  document.getElementById('trAAnswerReveal').style.display = 'block';
+}
+
+function speakTranslateQuestionVi() {
+  const pool = getTranslatePool();
+  speakVietnameseText(pool[trIndex % pool.length].qVi);
+}
+
+function speakTranslateAnswerVi() {
+  const pool = getTranslatePool();
+  speakVietnameseText(pool[trIndex % pool.length].aVi);
+}
+
+function speakTranslateQuestionEn() {
+  const pool = getTranslatePool();
+  speakText(pool[trIndex % pool.length].qEn);
+}
+
+function speakTranslateAnswerEn() {
+  const pool = getTranslatePool();
+  speakText(pool[trIndex % pool.length].aEn);
+}
+
+function toggleTranslateMic(part) {
+  if (trActivePart === part && trRecognizer) {
+    stopTranslateMic();
+    return;
+  }
+  startTranslateMicPart(part);
+}
+
+function startTranslateMicPart(part, opts = {}) {
+  if (!SpeechRecognition) {
+    const statusId = part === 'q' ? 'trQStatus' : 'trAStatus';
+    document.getElementById(statusId).textContent = 'Trình duyệt không hỗ trợ nhận diện giọng nói. Hãy dùng Chrome/Edge.';
+    return;
+  }
+  stopMic();
+  stopTranslateMic();
+  trActivePart = part;
+
+  const rec = new SpeechRecognition();
+  rec.lang = 'en-US';
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  trRecognizer = rec;
+
+  const btn = document.getElementById(part === 'q' ? 'trQMicBtn' : 'trAMicBtn');
+  const statusEl = document.getElementById(part === 'q' ? 'trQStatus' : 'trAStatus');
+  const boxEl = document.getElementById(part === 'q' ? 'trQBox' : 'trABox');
+  const txEl = document.getElementById(part === 'q' ? 'trQTranscript' : 'trATranscript');
+
+  if (btn) {
+    btn.classList.add('recording');
+    btn.textContent = part === 'q' ? '⏹ Đang nghe hỏi...' : '⏹ Đang nghe đáp...';
+  }
+  statusEl.textContent = part === 'q' ? '🎙️ Đọc câu HỎI tiếng Anh (5s)...' : '🎙️ Đọc câu TRẢ LỜI tiếng Anh (5s)...';
+
+  let finalText = '';
+  rec.onresult = (event) => {
+    let interim = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const txt = event.results[i][0].transcript;
+      if (event.results[i].isFinal) finalText += txt + ' ';
+      else interim += txt;
+    }
+    boxEl.style.display = 'block';
+    txEl.textContent = (finalText + interim).trim() || '...';
+    if (opts.silenceMs) {
+      clearTimeout(rec._silenceTimer);
+      rec._silenceTimer = setTimeout(() => { try { rec.stop(); } catch (e) {} }, opts.silenceMs);
+    }
+  };
+
+  rec.onend = () => {
+    const spoken = finalText.trim();
+    stopTranslateMic();
+    if (!spoken) return;
+
+    const pool = getTranslatePool();
+    const item = pool[trIndex % pool.length];
+    const targetEn = part === 'q' ? item.qEn : item.aEn;
+    const targetWords = normalizeWords(targetEn);
+    const spokenSet = new Set(normalizeWords(spoken));
+    const matched = targetWords.filter(w => spokenSet.has(w)).length;
+    const ratio = targetWords.length ? matched / targetWords.length : 0;
+
+    if (part === 'q' && !trQGraded) {
+      clearInterval(trQTimer);
+      trQGraded = true;
+      document.getElementById('trQAnswerReveal').style.display = 'block';
+      if (ratio >= 0.3) {
+        recordPracticeVerdict(true, 10);
+        document.getElementById('trQEval').innerHTML = `<span class="eval-badge eval-good">CORECT (+10) • Câu hỏi khớp ${matched}/${targetWords.length} từ</span>`;
+      } else {
+        recordPracticeVerdict(false, 0);
+        document.getElementById('trQEval').innerHTML = `<span class="eval-badge eval-low">INCORRECT • Câu hỏi chưa khớp đủ từ</span>`;
+      }
+    } else if (part === 'a' && !trAGraded) {
+      clearInterval(trATimer);
+      trAGraded = true;
+      document.getElementById('trAAnswerReveal').style.display = 'block';
+      if (ratio >= 0.3) {
+        recordPracticeVerdict(true, 10);
+        document.getElementById('trAEval').innerHTML = `<span class="eval-badge eval-good">CORECT (+10) • Câu đáp khớp ${matched}/${targetWords.length} từ</span>`;
+      } else {
+        recordPracticeVerdict(false, 0);
+        document.getElementById('trAEval').innerHTML = `<span class="eval-badge eval-low">INCORRECT • Câu đáp chưa khớp đủ từ</span>`;
+      }
+    }
+  };
+
+  rec.onerror = () => {
+    stopTranslateMic();
+  };
+
+  try { rec.start(); } catch (e) { stopTranslateMic(); }
+}
+
+
+// ================= TAB 7: TỰ DỊCH SANG TIẾNG VIỆT (MÁY ĐỌC EN • 5S NGHĨ + 3S DỪNG CHẤM) =================
+let evIndex = 0;
+let evQTimer = null;
+let evATimer = null;
+let evQCountdown = 5;
+let evACountdown = 5;
+let evRecognizer = null;
+let evActivePart = null;
+let evQGraded = false;
+let evAGraded = false;
+
+function getEnToViPool() {
+  const topic = document.getElementById('enViTopic').value;
+  const base = getTranslatePool();
+  return topic === 'all' ? base : base.filter(x => x.topic === topic);
+}
+
+function stopEnToViTimers() {
+  clearInterval(evQTimer);
+  clearInterval(evATimer);
+  evQTimer = null;
+  evATimer = null;
+}
+
+function stopEnToViMic() {
+  if (evRecognizer) {
+    clearTimeout(evRecognizer._silenceTimer);
+    try { evRecognizer.abort(); } catch (e) {}
+    evRecognizer = null;
+  }
+  evActivePart = null;
+  const qBtn = document.getElementById('evQMicBtn');
+  const aBtn = document.getElementById('evAMicBtn');
+  if (qBtn) { qBtn.classList.remove('recording'); qBtn.textContent = '🎤 Dịch câu hỏi VI'; }
+  if (aBtn) { aBtn.classList.remove('recording'); aBtn.textContent = '🎤 Dịch câu đáp VI'; }
+}
+
+function loadEnToViCard(autoStart = true) {
+  stopEnToViTimers();
+  stopEnToViMic();
+  evQGraded = false;
+  evAGraded = false;
+
+  const pool = getEnToViPool();
+  if (evIndex >= pool.length) evIndex = 0;
+  const item = pool[evIndex];
+
+  document.getElementById('evBadge').textContent = item.label + ' • Anh → Việt';
+  document.getElementById('evQuestionEn').textContent = item.qEn;
+  document.getElementById('evAnswerEn').textContent = item.aEn;
+  document.getElementById('evQuestionVi').textContent = item.qVi;
+  document.getElementById('evAnswerVi').textContent = item.aVi;
+
+  document.getElementById('evQReveal').style.display = 'none';
+  document.getElementById('evAReveal').style.display = 'none';
+  document.getElementById('evQBox').style.display = 'none';
+  document.getElementById('evABox').style.display = 'none';
+  document.getElementById('evQEval').innerHTML = '';
+  document.getElementById('evAEval').innerHTML = '';
+  document.getElementById('evQStatus').textContent = '';
+  document.getElementById('evAStatus').textContent = '';
+
+  evQCountdown = 5;
+  evACountdown = 5;
+  const qCircle = document.getElementById('evQTimerCircle');
+  const aCircle = document.getElementById('evATimerCircle');
+  qCircle.classList.remove('urgent');
+  aCircle.classList.remove('urgent');
+  qCircle.textContent = '5';
+  aCircle.textContent = '5';
+
+  if (autoStart) startEnToViQuestionPhase();
+}
+
+function startEnToViQuestionPhase() {
+  clearInterval(evQTimer);
+  stopEnToViMic();
+  const pool = getEnToViPool();
+  const item = pool[evIndex % pool.length];
+
+  const qCircle = document.getElementById('evQTimerCircle');
+  qCircle.classList.remove('urgent', 'expired');
+  qCircle.textContent = '🔊';
+  document.getElementById('evQStatus').textContent = '🔊 Máy đang đọc câu hỏi tiếng Anh...';
+
+  const beginUserTurn = () => {
+    const autoTimer = document.getElementById('enViAutoTimer') && document.getElementById('enViAutoTimer').checked;
+    if (!autoTimer) {
+      qCircle.textContent = '🎙️';
+      document.getElementById('evQStatus').textContent = '✅ Đã đọc xong. Bạn có thể bấm 🎤 để dịch.';
+      return;
+    }
+    evQCountdown = 5;
+    qCircle.classList.remove('urgent', 'expired');
+    qCircle.textContent = evQCountdown;
+    document.getElementById('evQStatus').textContent = '⏳ Đến lượt bạn dịch (5 giây hoặc ít hơn, dừng 3s tự chấm)...';
+    startEnToViMicPart('q', { silenceMs: 3000 });
+
+    evQTimer = setInterval(() => {
+      evQCountdown--;
+      if (evQCountdown > 0) {
+        qCircle.textContent = evQCountdown;
+        if (evQCountdown <= 2) qCircle.classList.add('urgent');
+      } else {
+        clearInterval(evQTimer);
+        qCircle.classList.remove('urgent');
+        qCircle.classList.add('expired');
+        qCircle.textContent = 'Hết!';
+        document.getElementById('evQStatus').textContent = '⏱️ Hết 5 giây.';
+      }
+    }, 1000);
+  };
+
+  speakText(item.qEn, beginUserTurn);
+}
+
+function startEnToViAnswerPhase() {
+  clearInterval(evATimer);
+  stopEnToViMic();
+  const pool = getEnToViPool();
+  const item = pool[evIndex % pool.length];
+
+  const aCircle = document.getElementById('evATimerCircle');
+  aCircle.classList.remove('urgent', 'expired');
+  aCircle.textContent = '🔊';
+  document.getElementById('evAStatus').textContent = '🔊 Máy đang đọc câu đáp tiếng Anh...';
+
+  const beginUserTurn = () => {
+    const autoTimer = document.getElementById('enViAutoTimer') && document.getElementById('enViAutoTimer').checked;
+    if (!autoTimer) {
+      aCircle.textContent = '🎙️';
+      document.getElementById('evAStatus').textContent = '✅ Đã đọc xong. Bạn có thể bấm 🎤 để dịch.';
+      return;
+    }
+    evACountdown = 5;
+    aCircle.classList.remove('urgent', 'expired');
+    aCircle.textContent = evACountdown;
+    document.getElementById('evAStatus').textContent = '⏳ Đến lượt bạn dịch (5 giây hoặc ít hơn, dừng 3s tự chấm)...';
+    startEnToViMicPart('a', { silenceMs: 3000 });
+
+    evATimer = setInterval(() => {
+      evACountdown--;
+      if (evACountdown > 0) {
+        aCircle.textContent = evACountdown;
+        if (evACountdown <= 2) aCircle.classList.add('urgent');
+      } else {
+        clearInterval(evATimer);
+        aCircle.classList.remove('urgent');
+        aCircle.classList.add('expired');
+        aCircle.textContent = 'Hết!';
+        document.getElementById('evAStatus').textContent = '⏱️ Hết 5 giây.';
+      }
+    }, 1000);
+  };
+
+  speakText(item.aEn, beginUserTurn);
+}
+
+function nextEnToViCard() {
+  evIndex++;
+  loadEnToViCard(true);
+}
+
+function revealEnToVi() {
+  stopEnToViTimers();
+  document.getElementById('evQReveal').style.display = 'block';
+  document.getElementById('evAReveal').style.display = 'block';
+}
+
+function speakEnToViQuestionEn() {
+  speakText(getEnToViPool()[evIndex % getEnToViPool().length].qEn);
+}
+function speakEnToViAnswerEn() {
+  speakText(getEnToViPool()[evIndex % getEnToViPool().length].aEn);
+}
+function speakEnToViQuestionVi() {
+  speakVietnameseText(getEnToViPool()[evIndex % getEnToViPool().length].qVi);
+}
+function speakEnToViAnswerVi() {
+  speakVietnameseText(getEnToViPool()[evIndex % getEnToViPool().length].aVi);
+}
+
+function toggleEnToViMic(part) {
+  if (evActivePart === part && evRecognizer) {
+    stopEnToViMic();
+    return;
+  }
+  startEnToViMicPart(part, { silenceMs: 3000 });
+}
+
+function normalizeViWords(str) {
+  return (str || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length > 1);
+}
+
+function startEnToViMicPart(part, opts = {}) {
+  if (!SpeechRecognition) {
+    const statusId = part === 'q' ? 'evQStatus' : 'evAStatus';
+    document.getElementById(statusId).textContent = 'Trình duyệt không hỗ trợ nhận diện giọng nói. Hãy dùng Chrome/Edge.';
+    return;
+  }
+  stopMic();
+  stopTranslateMic();
+  stopEnToViMic();
+  evActivePart = part;
+
+  const rec = new SpeechRecognition();
+  rec.lang = 'vi-VN';
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  evRecognizer = rec;
+
+  const btn = document.getElementById(part === 'q' ? 'evQMicBtn' : 'evAMicBtn');
+  const statusEl = document.getElementById(part === 'q' ? 'evQStatus' : 'evAStatus');
+  const boxEl = document.getElementById(part === 'q' ? 'evQBox' : 'evABox');
+  const txEl = document.getElementById(part === 'q' ? 'evQTranscript' : 'evATranscript');
+
+  if (btn) {
+    btn.classList.add('recording');
+    btn.textContent = part === 'q' ? '⏹ Đang nghe dịch hỏi...' : '⏹ Đang nghe dịch đáp...';
+  }
+  statusEl.textContent = '🎙️ Đang nghe bản dịch tiếng Việt (dừng 3s tự chấm)...';
+
+  let finalText = '';
+  rec.onresult = (event) => {
+    let interim = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const txt = event.results[i][0].transcript;
+      if (event.results[i].isFinal) finalText += txt + ' ';
+      else interim += txt;
+    }
+    boxEl.style.display = 'block';
+    txEl.textContent = (finalText + interim).trim() || '...';
+    if (opts.silenceMs) {
+      clearTimeout(rec._silenceTimer);
+      rec._silenceTimer = setTimeout(() => { try { rec.stop(); } catch (e) {} }, opts.silenceMs);
+    }
+  };
+
+  rec.onend = () => {
+    const spoken = finalText.trim();
+    stopEnToViMic();
+    if (!spoken) return;
+
+    const pool = getEnToViPool();
+    const item = pool[evIndex % pool.length];
+    const targetVi = part === 'q' ? item.qVi : item.aVi;
+    const targetWords = normalizeViWords(targetVi);
+    const spokenSet = new Set(normalizeViWords(spoken));
+    const matched = targetWords.filter(w => spokenSet.has(w)).length;
+    const ratio = targetWords.length ? matched / targetWords.length : 0;
+
+    if (part === 'q' && !evQGraded) {
+      evQGraded = true;
+      document.getElementById('evQReveal').style.display = 'block';
+      if (ratio >= 0.25) {
+        recordPracticeVerdict(true, 10);
+        document.getElementById('evQEval').innerHTML = `<span class="eval-badge eval-good">CORECT (+10) • Khớp ${matched}/${targetWords.length} từ Việt</span>`;
+      } else {
+        recordPracticeVerdict(false, 0);
+        document.getElementById('evQEval').innerHTML = `<span class="eval-badge eval-low">INCORRECT • Chưa khớp đủ từ Việt</span>`;
+      }
+    } else if (part === 'a' && !evAGraded) {
+      evAGraded = true;
+      document.getElementById('evAReveal').style.display = 'block';
+      if (ratio >= 0.25) {
+        recordPracticeVerdict(true, 10);
+        document.getElementById('evAEval').innerHTML = `<span class="eval-badge eval-good">CORECT (+10) • Khớp ${matched}/${targetWords.length} từ Việt</span>`;
+      } else {
+        recordPracticeVerdict(false, 0);
+        document.getElementById('evAEval').innerHTML = `<span class="eval-badge eval-low">INCORRECT • Chưa khớp đủ từ Việt</span>`;
+      }
+    }
+  };
+
+  rec.onerror = () => stopEnToViMic();
+  try { rec.start(); } catch (e) { stopEnToViMic(); }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadSavedUserData();
+  generateScript();
+  renderNativeList();
+  startQuiz();
+});
+
+// ================= MICRO (SPEECH RECOGNITION) & NGƯỜI HỎI + MÁY ĐÁP =================
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let activeRecognizer = null;
+let micTarget = null; // 'reflex' | 'dialogue'
+let dialogueMode = 'userAsk'; // 'userAsk' | 'machineAsk'
+let lastMachineReplyEn = '';
+let currentMachineQuestionIdx = 0;
+let dialogueHistoryItems = [];
+
+const machineQuestionBank = [
+  { qEn: "What is your name and how old are you?", qVi: "Tên bạn là gì và bạn bao nhiêu tuổi?" },
+  { qEn: "What do you do for a living?", qVi: "Bạn làm nghề gì để kiếm sống?" },
+  { qEn: "Where do you work?", qVi: "Bạn làm việc ở đâu?" },
+  { qEn: "Are you married?", qVi: "Bạn đã kết hôn chưa?" },
+  { qEn: "Do you have any children?", qVi: "Bạn có con chưa?" },
+  { qEn: "Do you have any brothers or sisters?", qVi: "Bạn có anh chị em không?" },
+  { qEn: "What are your hobbies?", qVi: "Sở thích của bạn là gì?" },
+  { qEn: "What do you usually do in your free time?", qVi: "Bạn thường làm gì vào thời gian rảnh?" },
+  { qEn: "What is your favorite food?", qVi: "Món ăn yêu thích của bạn là gì?" }
+];
+
+function stopMic() {
+  if (activeRecognizer) {
+    try { activeRecognizer.abort(); } catch (e) {}
+    activeRecognizer = null;
+  }
+  micTarget = null;
+  const rBtn = document.getElementById('reflexMicBtn');
+  const dBtn = document.getElementById('dialogueMicBtn');
+  if (rBtn) { rBtn.classList.remove('recording'); rBtn.textContent = '🎤 Nói câu trả lời'; }
+  if (dBtn) { dBtn.classList.remove('recording'); dBtn.textContent = '🎤 Bắt đầu nói'; }
+}
+
+function startMic(target, opts = {}) {
+  if (!SpeechRecognition) {
+    const msg = 'Trình duyệt của bạn không hỗ trợ Web Speech API nhận diện giọng nói. Hãy dùng Chrome hoặc Edge.';
+    if (target === 'reflex') document.getElementById('reflexMicStatus').textContent = msg;
+    else document.getElementById('dialogueMicStatus').textContent = msg;
+    return;
+  }
+
+  if (micTarget === target && activeRecognizer) {
+    stopMic();
+    return;
+  }
+
+  stopSpeech();
+  stopMic();
+  micTarget = target;
+
+  const rec = new SpeechRecognition();
+  rec.lang = 'en-US';
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  activeRecognizer = rec;
+
+  const btn = target === 'reflex' ? document.getElementById('reflexMicBtn') : document.getElementById('dialogueMicBtn');
+  const statusEl = target === 'reflex' ? document.getElementById('reflexMicStatus') : document.getElementById('dialogueMicStatus');
+  if (btn) {
+    btn.classList.add('recording');
+    btn.textContent = '⏹ Đang nghe... (bấm để dừng)';
+  }
+  statusEl.textContent = '🎙️ Đang nghe tiếng Anh của bạn...';
+
+  let finalTranscript = '';
+
+  rec.onresult = (event) => {
+    let interim = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const txt = event.results[i][0].transcript;
+      if (event.results[i].isFinal) finalTranscript += txt + ' ';
+      else interim += txt;
+    }
+    const combined = (finalTranscript + interim).trim();
+    if (target === 'reflex') {
+      document.getElementById('reflexTranscriptBox').style.display = 'block';
+      document.getElementById('reflexTranscriptText').textContent = combined || '...';
+    } else {
+      document.getElementById('dialogueInput').value = combined;
+    }
+    if (opts.silenceMs) {
+      clearTimeout(rec._silenceTimer);
+      rec._silenceTimer = setTimeout(() => { try { rec.stop(); } catch (e) {} }, opts.silenceMs);
+    }
+  };
+
+  rec.onerror = (event) => {
+    const errMap = {
+      'not-allowed': 'Bạn chưa cấp quyền Microphone. Hãy bật quyền Mic trong cài đặt trình duyệt.',
+      'no-speech': 'Không nghe thấy giọng nói. Hãy thử lại gần micro hơn.',
+      'audio-capture': 'Không tìm thấy thiết bị Microphone.',
+      'network': 'Lỗi mạng khi nhận diện giọng nói.'
+    };
+    statusEl.textContent = '⚠️ ' + (errMap[event.error] || ('Lỗi micro: ' + event.error));
+    stopMic();
+  };
+
+  rec.onend = () => {
+    const spoken = (finalTranscript || (target === 'dialogue' ? document.getElementById('dialogueInput').value : '')).trim();
+    stopMic();
+    if (!spoken) {
+      statusEl.textContent = 'Chưa ghi nhận câu nói. Bấm micro để thử lại.';
+      return;
+    }
+    statusEl.textContent = '✅ Đã nhận diện xong.';
+    if (target === 'reflex') {
+      evaluateReflexSpeech(spoken);
+    } else {
+      submitDialogueText(spoken);
+    }
+  };
+
+  try {
+    rec.start();
+  } catch (e) {
+    statusEl.textContent = '⚠️ Không thể khởi động micro: ' + e.message;
+    stopMic();
+  }
+}
+
+function toggleMicForReflex() { startMic('reflex'); }
+function toggleMicForDialogue() { startMic('dialogue'); }
+
+function normalizeWords(str) {
+  return (str || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s']/g, ' ')
+    .split(/\s+/)
+    .filter(w => w.length > 1);
+}
+
+
+function recordPracticeVerdict(isCorrect, pointsDelta = 10) {
+  quizTotal++;
+  const banner = document.getElementById('quizVerdictBanner');
+  const hv = document.getElementById('hudVerdict');
+  if (isCorrect) {
+    quizScore++;
+    quizPoints += pointsDelta;
+    playCorrectBell();
+    if (banner) {
+      banner.className = 'verdict-banner correct';
+      banner.textContent = `CORECT (+${pointsDelta})`;
+    }
+    if (hv) {
+      hv.style.color = '#15803d';
+      hv.textContent = `CORECT (+${pointsDelta})`;
+    }
+    if (quizPoints >= 100 && !milestone100Triggered) {
+      milestone100Triggered = true;
+      triggerWinCelebration100();
+    }
+  } else {
+    playIncorrectBuzz();
+    if (banner) {
+      banner.className = 'verdict-banner incorrect';
+      banner.textContent = 'INCORRECT';
+    }
+    if (hv) {
+      hv.style.color = '#dc2626';
+      hv.textContent = 'INCORRECT';
+    }
+  }
+  updateQuizScoreUI();
+}
+
+function speakTextWithCallback(text, lang, onEndCallback) {
+  if (!('speechSynthesis' in window)) {
+    if (typeof onEndCallback === 'function') onEndCallback();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  const allVoices = window.speechSynthesis.getVoices();
+  const matchVoice = allVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+  if (matchVoice) utter.voice = matchVoice;
+  utter.lang = lang;
+  utter.rate = parseFloat(document.getElementById('speedSelect').value) || 0.95;
+
+  let finished = false;
+  let fallbackTimer = null;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(fallbackTimer);
+    if (typeof onEndCallback === 'function') onEndCallback();
+  };
+  utter.onend = finish;
+  utter.onerror = finish;
+  const estimatedMs = Math.max(1800, Math.min(12000, (text || '').length * 85 / utter.rate + 1200));
+  fallbackTimer = setTimeout(finish, estimatedMs);
+  window.speechSynthesis.speak(utter);
+}
+
+function speakVietnameseText(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  const allVoices = window.speechSynthesis.getVoices();
+  const viVoice = allVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('vi'));
+  if (viVoice) utter.voice = viVoice;
+  utter.lang = 'vi-VN';
+  utter.rate = parseFloat(document.getElementById('speedSelect').value) || 0.95;
+  window.speechSynthesis.speak(utter);
+}
+
+function evaluateReflexSpeech(spoken) {
+  const pool = getReflexPool();
+  const item = pool[currentReflexIndex % pool.length];
+  const expectedWords = normalizeWords(item.aEn);
+  const spokenWords = new Set(normalizeWords(spoken));
+  const stopWords = new Set(['the', 'and', 'for', 'are', 'you', 'your', 'that', 'this', 'with', 'have', 'from']);
+  const keyWords = expectedWords.filter(w => !stopWords.has(w));
+  const matched = keyWords.filter(w => spokenWords.has(w)).length;
+  const ratio = keyWords.length ? matched / keyWords.length : 0;
+
+  const badge = document.getElementById('reflexEvalBadge');
+  if (ratio >= 0.4) {
+    recordPracticeVerdict(true, 10);
+    badge.innerHTML = `<span class="eval-badge eval-good">CORECT (+10) • Khớp ${matched}/${keyWords.length} từ khóa gợi ý</span>`;
+  } else {
+    recordPracticeVerdict(false, 0);
+    badge.innerHTML = `<span class="eval-badge eval-low">INCORRECT • Khớp ${matched}/${keyWords.length} từ khóa gợi ý</span>`;
+  }
+}
+
+function buildMachineAnswerForQuestion(questionText) {
+  const d = getUserData();
+  const q = (questionText || '').toLowerCase();
+  const has = (...words) => words.some(w => q.includes(w));
+
+  // 1. Bản thân & Gia đình
+  if (has('name') && has('old', 'age')) {
+    return {
+      en: `My name is ${d.name}, and I'm ${d.age} years old.`,
+      vi: `Tên tôi là ${d.name}, và tôi ${d.age} tuổi.`
+    };
+  }
+  if (has('name', 'who are you')) {
+    return {
+      en: `My name is ${d.name}. Nice to meet you!`,
+      vi: `Tên tôi là ${d.name}. Rất vui được gặp bạn!`
+    };
+  }
+  if (has('old', 'age')) {
+    return {
+      en: `I'm ${d.age} years old.`,
+      vi: `Tôi ${d.age} tuổi.`
+    };
+  }
+  if (has('living', 'job', 'do you do')) {
+    return {
+      en: `I work as ${d.job}.`,
+      vi: `Tôi làm nghề ${d.job}.`
+    };
+  }
+  if (has('company', 'office', 'where do you work')) {
+    return {
+      en: `I work at ${d.work}.`,
+      vi: `Tôi làm việc tại ${d.work}.`
+    };
+  }
+  if (has('married', 'single', 'wife', 'husband', 'spouse')) {
+    return d.marital === 'married'
+      ? { en: `Yes, I'm married. My spouse is ${d.spouseJob}.`, vi: `Vâng, tôi đã kết hôn. Vợ/chồng tôi làm ${d.spouseJob}.` }
+      : { en: `I'm currently single.`, vi: `Hiện tại tôi đang độc thân.` };
+  }
+  if (has('children', 'kids', 'son', 'daughter')) {
+    return {
+      en: `Yes, I have ${d.kids}.`,
+      vi: `Vâng, tôi có ${d.kids}.`
+    };
+  }
+  if (has('brother', 'sister', 'sibling')) {
+    return {
+      en: `Yes, I have ${d.siblings}.`,
+      vi: `Vâng, tôi có ${d.siblings}.`
+    };
+  }
+  if (has('hobby', 'hobbies', 'into')) {
+    return {
+      en: `I am really into ${d.hobbies}.`,
+      vi: `Tôi rất thích ${d.hobbies}.`
+    };
+  }
+  if (has('free time', 'weekend', 'unwind')) {
+    return {
+      en: `In my free time, I usually ${d.freeTime}.`,
+      vi: `Vào thời gian rảnh, tôi thường ${d.freeTime}.`
+    };
+  }
+  if (has('food', 'eat')) {
+    return {
+      en: `My favorite food is ${d.favFood}.`,
+      vi: `Món ăn yêu thích nhất của tôi là ${d.favFood}.`
+    };
+  }
+  if (has('sport', 'color', 'favorite')) {
+    return {
+      en: `My favorite sport and color are ${d.favOther}.`,
+      vi: `Môn thể thao và màu sắc yêu thích của tôi là ${d.favOther}.`
+    };
+  }
+
+  // 2. Du lịch & Hỏi đường
+  if (has('traveling')) {
+    return {
+      en: `Yes, I love traveling to new places.`,
+      vi: `Có, tôi rất thích đi du lịch đến những nơi mới.`
+    };
+  }
+  if (has('airport')) {
+    return {
+      en: `It takes about 30 minutes to get to the airport by taxi.`,
+      vi: `Đi ra sân bay mất khoảng 30 phút bằng taxi.`
+    };
+  }
+  if (has('station', 'train', 'subway')) {
+    return {
+      en: `Go straight ahead, the nearest station is on your right.`,
+      vi: `Cứ đi thẳng, nhà ga gần nhất nằm ở bên tay phải của bạn.`
+    };
+  }
+  if (has('bus', 'taxi')) {
+    return {
+      en: `A taxi is faster, while the bus is much cheaper.`,
+      vi: `Đi taxi thì nhanh hơn, còn đi xe buýt thì rẻ hơn nhiều.`
+    };
+  }
+  if (has('direction', 'how do i get', 'where is', 'far')) {
+    return {
+      en: `Just follow this street. It is not far from here.`,
+      vi: `Cứ đi theo con đường này. Từ đây tới đó không xa đâu.`
+    };
+  }
+
+  // 3. Khách sạn & Đặt phòng
+  if (has('hotel', 'reservation', 'booking')) {
+    return {
+      en: `Yes, I made a booking online under my name.`,
+      vi: `Vâng, tôi đã đặt phòng trực tuyến dưới tên của tôi rồi.`
+    };
+  }
+  if (has('check-in', 'check in', 'check-out', 'check out', 'room')) {
+    return {
+      en: `Check-in is at 2:00 PM and check-out is at 12:00 PM.`,
+      vi: `Giờ nhận phòng là 2 giờ chiều và trả phòng là 12 giờ trưa.`
+    };
+  }
+
+  // 4. Nhà hàng & Ăn uống
+  if (has('table')) {
+    return {
+      en: `Yes, we have a free table for two. Please follow me.`,
+      vi: `Vâng, nhà hàng còn bàn trống cho hai người. Xin mời đi theo tôi.`
+    };
+  }
+  if (has('menu', 'order')) {
+    return {
+      en: `Here is the menu. What would you like to order today?`,
+      vi: `Thực đơn đây ạ. Hôm nay quý khách muốn gọi món gì?`
+    };
+  }
+  if (has('drink', 'water', 'coffee', 'tea')) {
+    return {
+      en: `I would like a glass of water and an iced coffee, please.`,
+      vi: `Cho tôi một ly nước lọc và một ly cà phê đá nhé.`
+    };
+  }
+  if (has('spicy')) {
+    return {
+      en: `Just a little bit, or we can make it non-spicy for you.`,
+      vi: `Chỉ hơi cay một chút thôi, hoặc chúng tôi có thể làm không cay cho bạn.`
+    };
+  }
+
+  // 5. Mua sắm & Thanh toán
+  if (has('price', 'much', 'shirt')) {
+    return {
+      en: `The price of this shirt is 25 dollars.`,
+      vi: `Giá của chiếc áo sơ mi này là 25 đô la.`
+    };
+  }
+  if (has('size', 'color', 'try on', 'fitting')) {
+    return {
+      en: `Sure, we have other sizes and colors. The fitting room is right over there.`,
+      vi: `Chắc chắn rồi, chúng tôi có cỡ và màu khác. Phòng thử đồ ở ngay đằng kia ạ.`
+    };
+  }
+  if (has('discount', 'sale')) {
+    return {
+      en: `Yes, it is on sale with a 20% discount today.`,
+      vi: `Vâng, hôm nay sản phẩm này đang được giảm giá 20%.`
+    };
+  }
+  if (has('bill', 'check', 'receipt')) {
+    return {
+      en: `Certainly, I will bring your bill and receipt right away.`,
+      vi: `Chắc chắn rồi, tôi sẽ mang hóa đơn và biên lai ra ngay cho bạn.`
+    };
+  }
+  if (has('pay', 'card', 'cash', 'credit')) {
+    return {
+      en: `We accept both credit cards and cash.`,
+      vi: `Chúng tôi chấp nhận thanh toán bằng cả thẻ tín dụng và tiền mặt.`
+    };
+  }
+
+  // 6. Công việc & Văn phòng
+  if (has('meeting', 'reschedule', 'sync', 'schedule')) {
+    return {
+      en: `Let me check my schedule and confirm the meeting time with you soon.`,
+      vi: `Để tôi kiểm tra lại lịch trình và xác nhận giờ họp với bạn sớm nhé.`
+    };
+  }
+  if (has('deadline', 'email', 'report', 'project')) {
+    return {
+      en: `Please send the project report to my email before the deadline at 5 PM today.`,
+      vi: `Vui lòng gửi báo cáo dự án qua email cho tôi trước hạn chót 5 giờ chiều nay.`
+    };
+  }
+
+  // 7. Sức khỏe & Y tế
+  if (has('fever', 'headache', 'throat', 'cough', 'sick', 'feeling')) {
+    return {
+      en: `I'm not feeling well. I have a fever, a headache, and a sore throat.`,
+      vi: `Tôi thấy trong người không khỏe. Tôi bị sốt, đau đầu và đau họng.`
+    };
+  }
+  if (has('medicine', 'doctor', 'pharmacy')) {
+    return {
+      en: `You should visit the pharmacy to get some medicine or see a doctor.`,
+      vi: `Bạn nên ghé hiệu thuốc để mua một ít thuốc uống hoặc đi khám bác sĩ.`
+    };
+  }
+  if (has('allergy', 'allergies')) {
+    return {
+      en: `No, I do not have any food or drug allergies.`,
+      vi: `Không, tôi không bị dị ứng với thức ăn hay thuốc nào cả.`
+    };
+  }
+  // 8. Kinh tế (Economy)
+  if (has('economy', 'economic', 'inflation', 'stock', 'market', 'gdp', 'business', 'investment')) {
+    return {
+      en: `The economy is recovering slowly, though inflation still affects daily living costs.`,
+      vi: `Nền kinh tế đang phục hồi chậm, mặc dù lạm phát vẫn ảnh hưởng đến chi phí sinh hoạt hằng ngày.`
+    };
+  }
+
+  // 9. Công nghệ (Technology)
+  if (has('technology', 'tech', 'gadget', 'smartphone', 'innovation', 'software', 'digital')) {
+    return {
+      en: `Modern technology makes remote work and global communication much faster and easier.`,
+      vi: `Công nghệ hiện đại giúp làm việc từ xa và giao tiếp toàn cầu nhanh chóng, dễ dàng hơn nhiều.`
+    };
+  }
+
+  // 10. Sức khỏe (Health & Lifestyle)
+  if (has('health', 'healthy', 'exercise', 'workout', 'diet', 'nutrition', 'sleep')) {
+    return {
+      en: `To stay healthy, I try to exercise regularly, eat balanced meals, and get enough sleep.`,
+      vi: `Để giữ gìn sức khỏe, tôi cố gắng tập thể dục đều đặn, ăn uống cân bằng và ngủ đủ giấc.`
+    };
+  }
+
+  // 11. Văn hóa (Culture)
+  if (has('culture', 'cultural', 'tradition', 'traditional', 'festival', 'custom', 'heritage')) {
+    return {
+      en: `Vietnam has a rich traditional culture with colorful festivals and warm hospitality.`,
+      vi: `Việt Nam có nền văn hóa truyền thống phong phú với nhiều lễ hội rực rỡ và lòng hiếu khách nồng hậu.`
+    };
+  }
+
+  // 12. Chiến sự (War & Conflict)
+  if (has('war', 'conflict', 'military', 'ceasefire', 'peace', 'border', 'tension')) {
+    return {
+      en: `Ongoing conflicts in several regions have disrupted global supply chains and raised energy prices.`,
+      vi: `Các cuộc xung đột kéo dài ở nhiều khu vực đã làm gián đoạn chuỗi cung ứng toàn cầu và đẩy giá năng lượng tăng cao.`
+    };
+  }
+
+  // 13. Thiên tai (Natural Disasters)
+  if (has('disaster', 'typhoon', 'storm', 'flood', 'earthquake', 'landslide', 'drought')) {
+    return {
+      en: `Severe typhoons and flash floods often cause heavy damage, so early warning systems are vital.`,
+      vi: `Bão lớn và lũ quét thường gây thiệt hại nặng nề, vì vậy hệ thống cảnh báo sớm rất quan trọng.`
+    };
+  }
+
+  // 14. Khí hậu (Climate Change)
+  if (has('climate', 'global warming', 'environment', 'carbon', 'emission', 'renewable', 'green')) {
+    return {
+      en: `Climate change is causing extreme weather, so countries are switching to renewable energy.`,
+      vi: `Biến đổi khí hậu đang gây ra thời tiết cực đoan, nên các quốc gia đang chuyển sang năng lượng tái tạo.`
+    };
+  }
+
+  // 15. Bóng đá (Football / Soccer)
+  if (has('football', 'soccer', 'match', 'world cup', 'goal', 'stadium', 'league', 'team')) {
+    return {
+      en: `Football is the most popular sport here; everyone loves watching big matches together.`,
+      vi: `Bóng đá là môn thể thao vua ở đây; mọi người đều thích cùng nhau xem các trận cầu lớn.`
+    };
+  }
+
+  // 16. Âm nhạc (Music)
+  if (has('music', 'song', 'singer', 'concert', 'melody', 'playlist', 'band')) {
+    return {
+      en: `I love listening to acoustic and pop music to relax after a long working day.`,
+      vi: `Tôi thích nghe nhạc acoustic và nhạc pop để thư giãn sau một ngày làm việc dài.`
+    };
+  }
+
+  // 17. Thời trang (Fashion)
+  if (has('fashion', 'style', 'outfit', 'clothes', 'trend', 'wear', 'brand')) {
+    return {
+      en: `I prefer a simple, comfortable fashion style rather than chasing expensive trends.`,
+      vi: `Tôi thích phong cách thời trang đơn giản, thoải mái hơn là chạy theo các xu hướng đắt đỏ.`
+    };
+  }
+
+  // 18. Học đường (School & Education)
+  if (has('school', 'education', 'student', 'teacher', 'exam', 'study', 'university', 'class')) {
+    return {
+      en: `Schools today focus more on practical skills, foreign languages, and critical thinking.`,
+      vi: `Trường học ngày nay chú trọng nhiều hơn vào kỹ năng thực hành, ngoại ngữ và tư duy phản biện.`
+    };
+  }
+
+  // 19. Y tế toàn cầu (Global Health)
+  if (has('global health', 'pandemic', 'vaccine', 'virus', 'who', 'epidemic', 'healthcare')) {
+    return {
+      en: `Global health cooperation helps countries share vaccines and respond faster to new outbreaks.`,
+      vi: `Hợp tác y tế toàn cầu giúp các quốc gia chia sẻ vắc-xin và ứng phó nhanh hơn với các đợt bùng phát dịch mới.`
+    };
+  }
+
+  // 20. Cạnh tranh chiến lược (Strategic Competition)
+  if (has('strategic', 'competition', 'geopolitics', 'superpower', 'diplomacy', 'trade war', 'alliance')) {
+    return {
+      en: `Strategic competition between major powers is reshaping global trade and technology alliances.`,
+      vi: `Cạnh tranh chiến lược giữa các cường quốc đang định hình lại thương mại toàn cầu và các liên minh công nghệ.`
+    };
+  }
+
+  // 21. Giao thông (Traffic & Transportation)
+  if (has('traffic', 'transport', 'transportation', 'jam', 'rush hour', 'metro', 'highway', 'commute')) {
+    return {
+      en: `Traffic congestion during rush hour is a big challenge, so public metro lines are very helpful.`,
+      vi: `Ùn tắc giao thông vào giờ cao điểm là một thách thức lớn, nên các tuyến tàu điện công cộng rất hữu ích.`
+    };
+  }
+
+  // 22. Mạng xã hội (Social Media)
+  if (has('social media', 'facebook', 'tiktok', 'youtube', 'online', 'post', 'viral', 'content')) {
+    return {
+      en: `Social media keeps us connected and informed, though we should watch out for fake news.`,
+      vi: `Mạng xã hội giúp chúng ta kết nối và cập nhật thông tin, nhưng cần cảnh giác với tin giả.`
+    };
+  }
+
+  // 23. Xe điện (Electric Vehicles - EV)
+  if (has('electric vehicle', 'electric car', 'ev', 'battery', 'charging', 'vinfast', 'tesla')) {
+    return {
+      en: `Electric vehicles are becoming popular because they reduce emissions and save fuel costs.`,
+      vi: `Xe điện đang ngày càng phổ biến vì giúp giảm khí thải và tiết kiệm chi phí nhiên liệu.`
+    };
+  }
+
+  // 24. Tôn giáo (Religion & Beliefs)
+  if (has('religion', 'religious', 'buddhism', 'church', 'pagoda', 'faith', 'belief', 'pray')) {
+    return {
+      en: `People respect different religions and often visit pagodas or churches to pray for peace.`,
+      vi: `Mọi người tôn trọng các tôn giáo khác nhau và thường đi chùa hoặc nhà thờ để cầu bình an.`
+    };
+  }
+
+  // 25. Trí tuệ nhân tạo (Artificial Intelligence - AI)
+  if (has('ai', 'artificial intelligence', 'chatgpt', 'automation', 'robot', 'machine learning')) {
+    return {
+      en: `Artificial intelligence is transforming education, healthcare, and daily office productivity.`,
+      vi: `Trí tuệ nhân tạo đang thay đổi mạnh mẽ giáo dục, y tế và năng suất làm việc văn phòng hằng ngày.`
+    };
+  }
+
+  // 26. Games (Video Games & Esports)
+  if (has('game', 'games', 'gaming', 'esports', 'gamer', 'play video')) {
+    return {
+      en: `Playing video games in moderation is a fun way to relieve stress and connect with friends.`,
+      vi: `Chơi game điều độ là một cách giải trí thú vị để giảm căng thẳng và kết nối với bạn bè.`
+    };
+  }
+
+  return {
+    en: `Sorry, I didn't quite catch that about "${questionText}". Could you rephrase or ask about my name, job, family, hobbies, travel, dining, shopping, work, or health?`,
+    vi: `Xin lỗi, tôi chưa bắt đúng ý "${questionText}". Bạn có thể hỏi lại về tên, nghề, gia đình, sở thích, du lịch, nhà hàng, mua sắm, công việc hoặc sức khỏe.`
+  };
+}
+
+function setDialogueMode(mode) {
+  stopMic();
+  stopSpeech();
+  dialogueMode = mode;
+  document.getElementById('modeUserAskBtn').classList.toggle('active', mode === 'userAsk');
+  document.getElementById('modeMachineAskBtn').classList.toggle('active', mode === 'machineAsk');
+  document.getElementById('dialogueNextBtn').style.display = mode === 'machineAsk' ? 'inline-block' : 'none';
+  document.getElementById('dialogueEvalBox').innerHTML = '';
+
+  if (mode === 'machineAsk') {
+    document.getElementById('dialogueRoleBadge').textContent = 'MÁY HỎI • BẠN TRẢ LỜI';
+    currentMachineQuestionIdx = 0;
+    presentMachineQuestion();
+  } else {
+    document.getElementById('dialogueRoleBadge').textContent = 'NGƯỜI DÙNG HỎI • MÁY ĐÁP';
+    document.getElementById('dialogueInput').value = '';
+    document.getElementById('dialogueMicStatus').textContent = '';
+  }
+}
+
+function presentMachineQuestion() {
+  const qItem = machineQuestionBank[currentMachineQuestionIdx % machineQuestionBank.length];
+  document.getElementById('dialogueInput').value = qItem.qEn;
+  document.getElementById('dialogueMicStatus').textContent = `Máy hỏi: "${qItem.qVi}" — Hãy bấm 🎤 để trả lời.`;
+  if (document.getElementById('autoReplyCheck').checked) {
+    speakText(qItem.qEn);
+  }
+}
+
+function nextMachineQuestion() {
+  currentMachineQuestionIdx++;
+  document.getElementById('dialogueEvalBox').innerHTML = '';
+  presentMachineQuestion();
+}
+
+function applyDialoguePreset() {
+  const val = document.getElementById('dialoguePreset').value;
+  if (!val) return;
+  document.getElementById('dialogueInput').value = val;
+  if (dialogueMode === 'userAsk') submitDialogueText(val);
+}
+
+function submitDialogueText(overrideText) {
+  const inputEl = document.getElementById('dialogueInput');
+  const text = (typeof overrideText === 'string' ? overrideText : inputEl.value).trim();
+  if (!text) return;
+
+  const replyBox = document.getElementById('machineReplyBox');
+  replyBox.style.display = 'block';
+
+  if (dialogueMode === 'userAsk') {
+    const ans = buildMachineAnswerForQuestion(text);
+    lastMachineReplyEn = ans.en;
+    document.getElementById('replyBadge').textContent = 'MÁY TRẢ LỜI';
+    document.getElementById('machineReplyEn').textContent = ans.en;
+    document.getElementById('machineReplyVi').textContent = ans.vi;
+    document.getElementById('dialogueEvalBox').innerHTML = '';
+    if (document.getElementById('autoReplyCheck').checked) {
+      speakText(ans.en);
+    }
+    pushDialogueHistory(`🙋 Bạn hỏi: ${text}`, `🤖 Máy đáp: ${ans.en}`);
+  } else {
+    const expected = buildMachineAnswerForQuestion(text);
+    const expectedWords = normalizeWords(expected.en);
+    const spokenWords = new Set(normalizeWords(text));
+    const stopWords = new Set(['the', 'and', 'for', 'are', 'you', 'your', 'that', 'this', 'with', 'have', 'from', 'name', 'years', 'old']);
+    const keyWords = expectedWords.filter(w => !stopWords.has(w));
+    const matched = keyWords.filter(w => spokenWords.has(w)).length;
+    const ratio = keyWords.length ? matched / keyWords.length : 0;
+
+    lastMachineReplyEn = expected.en;
+    document.getElementById('replyBadge').textContent = 'ĐÁP ÁN GỢI Ý THEO HỒ SƠ';
+    document.getElementById('machineReplyEn').textContent = expected.en;
+    document.getElementById('machineReplyVi').textContent = expected.vi;
+
+    if (ratio >= 0.4) {
+      recordPracticeVerdict(true, 10);
+      document.getElementById('dialogueEvalBox').innerHTML = `<span class="eval-badge eval-good">CORECT (+10) • Khớp ${matched}/${keyWords.length} từ khóa</span>`;
+    } else {
+      recordPracticeVerdict(false, 0);
+      document.getElementById('dialogueEvalBox').innerHTML = `<span class="eval-badge eval-low">INCORRECT • Gợi ý: thử nói theo mẫu bên trên (khớp ${matched}/${keyWords.length} từ khóa)</span>`;
+    }
+    pushDialogueHistory(`🎤 Bạn đáp: ${text}`, `💡 Gợi ý: ${expected.en}`);
+  }
+}
+
+function speakMachineReply() {
+  if (lastMachineReplyEn) speakText(lastMachineReplyEn);
+}
+
+function pushDialogueHistory(line1, line2) {
+  dialogueHistoryItems.unshift({ line1, line2 });
+  if (dialogueHistoryItems.length > 8) dialogueHistoryItems.pop();
+  const box = document.getElementById('dialogueHistory');
+  const list = document.getElementById('dialogueHistoryList');
+  box.style.display = 'block';
+  list.innerHTML = dialogueHistoryItems.map(h => `
+    <div class="script-line">
+      <div>
+        <div class="en-text" style="font-size:0.95rem;">${h.line1}</div>
+        <div class="vi-text" style="color:#047857; font-weight:600;">${h.line2}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Dừng micro khi chuyển tab
+const _origSwitchTab = switchTab;
+switchTab = function(tabId, btnEl) {
+  stopMic();
+  _origSwitchTab(tabId, btnEl);
+};
+
+
+// ================= ÂM THANH (CHUÔNG ĐÚNG / È SAI / WIN / CHOPIN BGM) & PHÁO HOA 5S =================
+const winNotes = [
+  261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50,
+  261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50,
+  261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50,
+  261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50,
+  261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50
+];
+
+const chopin_frequencies = [
+  261.63, 293.66, 329.63, 392.00, 523.25, 659.25, 783.99, 698.46, 659.25, 587.33, 523.25, 493.88,
+  349.23, 392.00, 440.00, 523.25, 698.46, 880.00, 1046.50, 932.33, 880.00, 783.99, 698.46, 659.25,
+  392.00, 440.00, 493.88, 587.33, 783.99, 987.77, 1174.66, 1046.50, 987.77, 880.00, 783.99, 698.46,
+  659.25, 587.33, 523.25, 493.88, 523.25, 659.25, 783.99, 1046.50, 1046.50, 1046.50, 1046.50, 1046.50
+];
+
+let audioCtx = null;
+let bgmTimer = null;
+let bgmIndex = 0;
+let bgmPlaying = false;
+
+function getAudioCtx() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  if (!audioCtx) audioCtx = new Ctx();
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+
+function playTone(freq, duration, type = 'sine', gainPeak = 0.16, delay = 0) {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + duration + 0.02);
+}
+
+function playCorrectBell() {
+  playTone(880, 0.25, 'triangle', 0.2, 0);
+  playTone(1318.5, 0.4, 'sine', 0.18, 0.09);
+}
+
+function playIncorrectBuzz() {
+  playTone(155, 0.36, 'sawtooth', 0.18, 0);
+  playTone(138, 0.28, 'square', 0.1, 0.08);
+}
+
+function playWinNotes() {
+  winNotes.forEach((freq, i) => {
+    playTone(freq, 0.18, 'triangle', 0.14, i * 0.12);
+  });
+}
+
+function startChopinBgm() {
+  if (bgmPlaying) return;
+  bgmPlaying = true;
+  const btn = document.getElementById('bgmBtn');
+  if (btn) { btn.classList.add('playing'); btn.textContent = '⏸ Tắt nhạc'; }
+  bgmTimer = setInterval(() => {
+    const freq = chopin_frequencies[bgmIndex % chopin_frequencies.length];
+    playTone(freq, 0.34, 'sine', 0.045, 0);
+    bgmIndex++;
+  }, 380);
+}
+
+function stopChopinBgm() {
+  bgmPlaying = false;
+  clearInterval(bgmTimer);
+  bgmTimer = null;
+  const btn = document.getElementById('bgmBtn');
+  if (btn) { btn.classList.remove('playing'); btn.textContent = '🎵 Nhạc nền'; }
+}
+
+function toggleChopinBgm() {
+  if (bgmPlaying) stopChopinBgm();
+  else startChopinBgm();
+}
+
+function triggerWinCelebration100() {
+  winNotes.forEach((f, i) => playTone(f, 0.22, 'triangle', 0.16, i * 0.11));
+  const toast = document.getElementById('winToast');
+  toast.textContent = '🎆🎉 SIÊU PHÁO HOA! CHÚC MỪNG ĐẠT MỐC ĐIỂM! 🎉🎆';
+  toast.classList.add('show');
+  const canvas = document.getElementById('fireworksCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  canvas.classList.add('active');
+
+  const particles = [];
+  const trails = [];
+  const colors = ['#ff1744', '#ff9100', '#ffea00', '#00e676', '#00b0ff', '#d500f9', '#ff4081', '#ffffff'];
+  const durationMs = 1000;
+  const start = performance.now();
+
+  function megaBurst(cx, cy, scale = 1.6) {
+    const baseHue = colors[Math.floor(Math.random() * colors.length)];
+    const count = Math.floor(72 * scale);
+    const ringCount = Math.floor(24 * scale);
+
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+      const sp = (1.8 + Math.random() * 71.8) * scale;
+      particles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        radius: 1.4 + Math.random() * 1.0,
+        alpha: 1,
+        decay: 20.0085 + Math.random() * 0.0065,
+        gravity: 0.065,
+        drag: 0.985,
+        color: i % 5 === 0 ? '#ffffff' : baseHue,
+        sparkle: Math.random() < 0.35
+      });
+    }
+
+    const secondColor = colors[Math.floor(Math.random() * colors.length)];
+    for (let j = 0; j < ringCount; j++) {
+      const a = (Math.PI * 2 * j) / ringCount;
+      const sp = 5.2 * scale;
+      particles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        radius: 2.8 + Math.random() * 2.2,
+        alpha: 1,
+        decay: 0.012,
+        gravity: 0.04,
+        drag: 0.98,
+        color: secondColor,
+        sparkle: true
+      });
+    }
+  }
+
+  for (let k = 0; k < 5; k++) {
+    const cx = canvas.width * (0.12 + k * 0.19) + (Math.random() - 0.5) * 60;
+    const cy = canvas.height * (0.16 + Math.random() * 0.28);
+    setTimeout(() => megaBurst(cx, cy, 1.75), k * 180);
+  }
+
+  let lastBurst = 0;
+  let lastRocket = 0;
+
+  function launchRocket() {
+    const startX = Math.random() * canvas.width * 0.86 + canvas.width * 0.07;
+    const targetY = canvas.height * (0.12 + Math.random() * 0.36);
+    trails.push({
+      x: startX,
+      y: canvas.height + 10,
+      vx: (Math.random() - 0.5) * 1.6,
+      vy: -(11 + Math.random() * 5.5),
+      targetY,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+
+  function frame(now) {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.18)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = 'lighter';
+
+    const elapsed = now - start;
+    if (elapsed < durationMs) {
+      if (now - lastRocket > 190) {
+        launchRocket();
+        lastRocket = now;
+      }
+      if (now - lastBurst > 260) {
+        const cx = Math.random() * canvas.width * 0.88 + canvas.width * 0.06;
+        const cy = Math.random() * canvas.height * 0.48 + canvas.height * 0.08;
+        megaBurst(cx, cy, 1.45 + Math.random() * 0.65);
+        lastBurst = now;
+      }
+    }
+
+    for (let i = trails.length - 1; i >= 0; i--) {
+      const r = trails[i];
+      r.x += r.vx;
+      r.y += r.vy;
+      r.vy *= 0.985;
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = r.color;
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      if (r.y <= r.targetY || r.vy >= -2.5) {
+        megaBurst(r.x, r.y, 1.55);
+        trails.splice(i, 1);
+      }
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.vx *= pt.drag;
+      pt.vy = pt.vy * pt.drag + pt.gravity;
+      pt.alpha -= pt.decay;
+      if (pt.alpha <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      const flicker = pt.sparkle ? (0.65 + 0.35 * Math.sin(now * 0.04 + i)) : 1;
+      ctx.globalAlpha = Math.max(0, pt.alpha * flicker);
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = pt.color;
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+
+    if (elapsed < durationMs || particles.length || trails.length) {
+      requestAnimationFrame(frame);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.classList.remove('active');
+      toast.classList.remove('show');
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+
+
+</script>
+
+<canvas id="fireworksCanvas"></canvas>
+<div id="winToast" class="win-toast">🎉 CHÚC MỪNG! ĐẠT 100 ĐIỂM! 🎉</div>
+
+</body>
+</html>
